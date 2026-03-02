@@ -26,10 +26,10 @@ export default function AboutSection() {
         <div className="relative mx-auto w-full max-w-sm">
           <div className="card shadow-xl ring-0 overflow-hidden">
             <CircuitRevealImage
-              src={profile.photo}
+              src={profile.aboutPhoto ?? profile.photo}
               alt={profile.name}
               height={300}
-              imageScale={profile.photoScale ?? 1}
+              imageScale={profile.aboutPhotoScale ?? profile.photoScale ?? 1}
               variant="blurFade"
             />
           </div>

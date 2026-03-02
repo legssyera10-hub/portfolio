@@ -14,6 +14,32 @@ export type Experience = {
 
 export const experiences: Experience[] = [
   {
+    company: 'Office National des Chemins de Fer (ONCF)',
+    role: {
+      fr: "Stagiaire Data Engineering & Intelligence Artificielle (Projet de Fin d'Etudes)",
+      en: 'Data Engineering & Artificial Intelligence Intern (Final Year Project)',
+    },
+    period: 'fév 2026 - Present',
+    location: { fr: 'Maroc | Sur site', en: 'Morocco | On-site' },
+    logo: '/logos/ONCF.png',
+    summary: {
+      fr: "Conception et développement d'une plateforme décisionnelle intégrée Data/IA pour optimiser les acheminements et la gestion du matériel roulant.",
+      en: 'Design and development of an integrated Data/AI decision-making platform to optimize routing and rolling stock management.',
+    },
+    responsibilities: [
+      { fr: 'Conception d une architecture data scalable (Data Lake / Data Warehouse)', en: 'Designed a scalable data architecture (Data Lake / Data Warehouse)' },
+      { fr: "Développement de pipelines ETL/ELT pour l'intégration des données opérationnelles", en: 'Developed ETL/ELT pipelines to integrate operational data' },
+      { fr: "Implémentation de modèles d'Intelligence Artificielle pour l'optimisation logistique", en: 'Implemented AI models for logistics optimization' },
+      { fr: 'Création de tableaux de bord décisionnels avancés', en: 'Created advanced decision-making dashboards' },
+      { fr: 'Mise en place de bonnes pratiques de Data Governance (qualité, traçabilité, sécurité des données)', en: 'Established Data Governance best practices for quality, traceability, and data security' },
+    ],
+    tech: ['Data Engineering', 'Artificial Intelligence', 'ETL/ELT', 'Data Lake', 'Data Warehouse', 'Data Governance', 'Data Visualization'],
+    achievements: [
+      { fr: "Développement d'une plateforme décisionnelle intégrée Data/IA pour l'optimisation logistique ferroviaire", en: 'Built an integrated Data/AI decision platform for rail logistics optimization' },
+      { fr: "Renforcement de la gouvernance et de l'exploitation des données métier", en: 'Strengthened governance and operational use of business data' },
+    ],
+  },
+  {
     company: 'CHU Mohammed VI Oujda',
     role: { fr: 'Stagiaire', en: 'Intern' },
     period: 'Jul 2025 - Sep 2025',

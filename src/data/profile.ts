@@ -16,6 +16,9 @@ export const profile = {
   photo: '/profile.jpg',
   // Zoom de la photo (1 = normal, 1.2 = 20% plus zoome)
   photoScale: 1.25,
+  // Photo dediee a la section About
+  aboutPhoto: '/about-profile.jpg',
+  aboutPhotoScale: 1.25,
   // Contact info (a personnaliser)
   email: 'mohammed-anas.legssyer@uir.ac.ma',
   phone: '0682850803',
@@ -24,13 +27,13 @@ export const profile = {
     en: 'Rabat, Morocco',
   } as LocalizedField,
   availability: {
-    fr: "Disponible pour un stage de fin d'études",
-    en: 'Available for a final-year internship',
+    fr: 'Ouvert aux opportunités en Data & IA',
+    en: 'Open to opportunities in Data & AI',
   } as LocalizedField,
   social: {
     github: 'https://github.com',
-    linkedin: 'https://www.linkedin.com/in/anas-legssyer'
-  }
+    linkedin: 'https://www.linkedin.com/in/anas-legssyer',
+  },
 }
 
 export function initialsFromName(name: string) {
