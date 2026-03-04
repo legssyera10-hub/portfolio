@@ -20,7 +20,7 @@ export const experiences: Experience[] = [
       en: 'Data Engineering & Artificial Intelligence Intern (Final Year Project)',
     },
     period: 'fév 2026 - Present',
-    location: { fr: 'Maroc | Rabat', en: 'Morocco | Rabat' },
+    location: { fr: 'Rabat, Maroc', en: 'Rabat, Morocco' },
     logo: '/logos/ONCF.png',
     summary: {
       fr: "Conception et développement d'une plateforme décisionnelle intégrée Data/IA pour optimiser les acheminements et la gestion du matériel roulant.",
