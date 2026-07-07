@@ -5,12 +5,12 @@ type LocalizedField = Localized<string> | string
 export const profile = {
   name: 'LEGSSYER Mohammed Anas',
   role: {
-    fr: 'Futur ingénieur en Data Science & IA',
-    en: 'Future Data Science & AI engineer',
+    fr: 'Ingénieur en Big Data & Intelligence Artificielle',
+    en: 'Big Data & Artificial Intelligence Engineer',
   } as LocalizedField,
   bio: {
-    fr: "Futur ingénieur en Data Science & IA, passionné par l'innovation technologique et le développement de solutions intelligentes.",
-    en: 'Future Data Science & AI engineer, passionate about technological innovation and building intelligent solutions.',
+    fr: "Ingénieur en Big Data & Intelligence Artificielle, passionné par l'innovation, la Data, l'IA et le développement de solutions intelligentes.",
+    en: 'Big Data & Artificial Intelligence Engineer, passionate about innovation, data-driven technologies, AI, and building intelligent solutions.',
   } as LocalizedField,
   // Place an image at /public/profile.jpg to use it
   photo: '/profile.jpg',
