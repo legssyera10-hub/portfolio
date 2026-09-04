@@ -1,14 +1,109 @@
 <!doctype html>
-<html lang="fr" class="scroll-smooth">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Portfolio - Futur ingénieur en Big Data & IA - Legssyer Mohammed Anas" />
-    <link rel="icon" type="image/jpeg" href="/profile.jpg" />
-    <title>Portfolio | Legssyer Mohammed Anas</title>
+
+    <title>Legssyer Mohammed Anas — Ingénieur Big Data &amp; IA</title>
+    <meta
+      name="description"
+      content="Legssyer Mohammed Anas, ingénieur en Big Data & Intelligence Artificielle à Rabat. Data engineering, machine learning, NLP et systèmes de recommandation — projets, parcours et contact."
+    />
+    <link rel="canonical" href="https://portfolio-legssyer-mohammed-anas.vercel.app/" />
+
+    <!-- Icônes -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Legssyer Mohammed Anas" />
+    <meta property="og:title" content="Legssyer Mohammed Anas — Ingénieur Big Data & IA" />
+    <meta
+      property="og:description"
+      content="Data engineering, machine learning, NLP et systèmes de recommandation. Projets, parcours et contact."
+    />
+    <meta property="og:url" content="https://portfolio-legssyer-mohammed-anas.vercel.app/" />
+    <meta property="og:image" content="https://portfolio-legssyer-mohammed-anas.vercel.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Legssyer Mohammed Anas — Ingénieur Big Data & Intelligence Artificielle" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="profile:first_name" content="Mohammed Anas" />
+    <meta property="profile:last_name" content="Legssyer" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Legssyer Mohammed Anas — Ingénieur Big Data & IA" />
+    <meta
+      name="twitter:description"
+      content="Data engineering, machine learning, NLP et systèmes de recommandation. Projets, parcours et contact."
+    />
+    <meta name="twitter:image" content="https://portfolio-legssyer-mohammed-anas.vercel.app/og.png" />
+
+    <!-- Typographie -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&family=JetBrains+Mono:wght@400..500&family=Newsreader:opsz,wght@6..72,400..500&display=swap"
+    />
+
+    <!-- Thème appliqué AVANT le premier paint : supprime le flash blanc -->
+    <script>
+      ;(function () {
+        try {
+          var stored = localStorage.getItem('theme')
+          var dark = stored
+            ? stored === 'dark'
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+          document.documentElement.classList.toggle('dark', dark)
+          document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+        } catch (e) {}
+      })()
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Legssyer Mohammed Anas",
+        "givenName": "Mohammed Anas",
+        "familyName": "Legssyer",
+        "jobTitle": "Ingénieur en Big Data & Intelligence Artificielle",
+        "url": "https://portfolio-legssyer-mohammed-anas.vercel.app/",
+        "email": "mailto:mohammed-anas.legssyer@uir.ac.ma",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Rabat",
+          "addressCountry": "MA"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Université Internationale de Rabat"
+        },
+        "knowsAbout": [
+          "Big Data",
+          "Intelligence artificielle",
+          "Data engineering",
+          "Machine learning",
+          "Traitement du langage naturel",
+          "Systèmes de recommandation"
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/in/anas-legssyer",
+          "https://github.com/legssyera10-hub"
+        ]
+      }
+    </script>
   </head>
-  <body class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-50">
+  <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
-  </html>
+</html>

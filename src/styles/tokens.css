@@ -1,0 +1,136 @@
+/* ============================================================================
+   SYSTEME DE DESIGN — Direction "Papier technique"
+   Source unique de verite. Aucune valeur brute ne doit etre ecrite dans les
+   composants : tout passe par ces tokens (via les utilitaires Tailwind qui les
+   consomment, cf. tailwind.config.js).
+   Tous les couples texte/fond sont verifies >= 4.5:1 (WCAG AA).
+   ========================================================================== */
+
+:root {
+  /* --- Couleur — mode clair (papier) ------------------------------------ */
+  --color-bg: #fbfaf8;
+  --color-surface: #ffffff;
+  --color-surface-raised: #f4f2ed;
+  --color-border: #e4e1da;
+  --color-border-strong: #c9c4b9;
+
+  --color-text: #1a1a17;           /* 16.72:1 sur --color-bg  AAA */
+  --color-text-secondary: #6b6862; /*  5.32:1 sur --color-bg  AA  */
+  --color-text-tertiary: #8f8b83;  /*  3.55:1 — reserve aux non-textes */
+
+  --color-accent: #c4482e;         /*  4.67:1 sur --color-bg  AA  */
+  --color-accent-hover: #a83a22;
+  --color-accent-contrast: #ffffff;/*  4.87:1 sur --color-accent AA */
+  --color-accent-wash: rgb(196 72 46 / 0.08);
+
+  --color-success: #3f6b4a;
+  --color-warning: #8a6516;
+  --color-danger: #a03328;
+
+  --color-selection: rgb(196 72 46 / 0.16);
+  --color-grain: #1a1a17;
+  --grain-opacity: 0.025;
+
+  /* --- Typographie ------------------------------------------------------ */
+  --font-display: 'Newsreader', ui-serif, Georgia, Cambria, 'Times New Roman', serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Echelle modulaire — tierce majeure (1.250), base 16px.
+     Les grandes tailles sont fluides entre 360px et 1440px. */
+  --fs-2xs: 0.64rem;    /* 10.24 */
+  --fs-xs: 0.8rem;      /* 12.8  */
+  --fs-sm: 0.9rem;      /* 14.4  */
+  --fs-base: 1rem;      /* 16    */
+  --fs-md: 1.25rem;     /* 20    */
+  --fs-lg: clamp(1.375rem, 1.24rem + 0.6vw, 1.5625rem);  /* 22 -> 25    */
+  --fs-xl: clamp(1.625rem, 1.4rem + 1vw, 1.953rem);      /* 26 -> 31.25 */
+  --fs-2xl: clamp(1.953rem, 1.6rem + 1.6vw, 2.441rem);   /* 31 -> 39    */
+  --fs-3xl: clamp(2.25rem, 1.75rem + 2.2vw, 3.05rem);    /* 36 -> 48.8  */
+  --fs-4xl: clamp(2.75rem, 1.9rem + 3.8vw, 3.815rem);    /* 44 -> 61    */
+  --fs-5xl: clamp(3.25rem, 2rem + 5.6vw, 4.77rem);       /* 52 -> 76.3  */
+
+  --lh-tight: 1.08;
+  --lh-snug: 1.22;
+  --lh-normal: 1.5;
+  --lh-relaxed: 1.65;
+
+  --tracking-display: -0.025em;  /* > 40px */
+  --tracking-title: -0.015em;    /* 24-40px */
+  --tracking-normal: 0em;
+  --tracking-label: 0.08em;      /* capitales en mono */
+
+  --measure: 68ch;               /* longueur de ligne maximale */
+
+  /* --- Espacement — echelle 4px ---------------------------------------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+  --space-11: 12rem;
+
+  /* Rythme vertical des sections — volontairement differencie */
+  --section-y: clamp(4rem, 3rem + 5vw, 7.5rem);
+  --section-y-lg: clamp(5.5rem, 4rem + 7vw, 10rem);
+
+  /* --- Mise en page ----------------------------------------------------- */
+  --container: 72rem;      /* 1152px — conteneur principal */
+  --container-text: 42rem; /* 672px  — colonnes de lecture */
+  --gutter: clamp(1.25rem, 0.9rem + 1.6vw, 2.5rem);
+
+  /* --- Rayons — quasi nuls (parti pris editorial) ----------------------- */
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-full: 999px;
+
+  /* --- Ombres — reservees aux couches superposees ----------------------- */
+  --shadow-none: none;
+  --shadow-overlay: 0 1px 2px rgb(26 26 23 / 0.06), 0 24px 60px -16px rgb(26 26 23 / 0.22);
+
+  /* --- Mouvement -------------------------------------------------------- */
+  --dur-fast: 160ms;
+  --dur-base: 220ms;
+  --dur-slow: 320ms;
+  --ease-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* --- Divers ----------------------------------------------------------- */
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 3px;
+  --header-h: 4rem;
+}
+
+/* --- Couleur — mode sombre (encre) ------------------------------------- */
+.dark {
+  --color-bg: #12110f;
+  --color-surface: #1a1917;
+  --color-surface-raised: #22201d;
+  --color-border: #2a2825;
+  --color-border-strong: #3d3a35;
+
+  --color-text: #f2f0ea;           /* 16.56:1 AAA */
+  --color-text-secondary: #a09b92; /*  6.83:1 AA  */
+  --color-text-tertiary: #726d65;
+
+  --color-accent: #e4633f;         /*  5.53:1 AA  */
+  --color-accent-hover: #f07a58;
+  --color-accent-contrast: #12110f;/*  5.53:1 AA  */
+  --color-accent-wash: rgb(228 99 63 / 0.12);
+
+  --color-success: #6baf7c;
+  --color-warning: #d4a03c;
+  --color-danger: #e0705f;
+
+  --color-selection: rgb(228 99 63 / 0.24);
+  --color-grain: #f2f0ea;
+  --grain-opacity: 0.02;
+
+  --shadow-overlay: 0 1px 2px rgb(0 0 0 / 0.4), 0 24px 60px -16px rgb(0 0 0 / 0.6);
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://portfolio-legssyer-mohammed-anas.vercel.app/sitemap.xml
