@@ -81,7 +81,7 @@ export default function Hero() {
 
           {/* Portrait, traite comme une planche imprimee */}
           <motion.figure {...rise(0.12)} className="md:col-span-4 md:col-start-9">
-            <div className="border border-border">
+            <div className="plate">
               <img
                 src="/portrait.jpg"
                 alt={t('hero.portraitAlt')}

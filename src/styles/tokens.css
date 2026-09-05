@@ -102,6 +102,9 @@
   --ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* --- Divers ----------------------------------------------------------- */
+  /* Traitement des planches photographiques */
+  --plate-filter: none;
+
   --focus-ring-width: 2px;
   --focus-ring-offset: 3px;
   --header-h: 4rem;
@@ -133,4 +136,8 @@
   --grain-opacity: 0.02;
 
   --shadow-overlay: 0 1px 2px rgb(0 0 0 / 0.4), 0 24px 60px -16px rgb(0 0 0 / 0.6);
+
+  /* Sur fond d'encre, la planche est legerement rabattue pour ne pas
+     concurrencer le titre */
+  --plate-filter: brightness(0.92) saturate(0.96);
 }
