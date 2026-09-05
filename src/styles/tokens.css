@@ -105,6 +105,11 @@
   /* Traitement des planches photographiques */
   --plate-filter: none;
 
+  /* Hauteur unique des commandes (boutons, bascules) : cible tactile 44px.
+     A ne jamais exprimer avec les utilitaires de taille numeriques : leur
+     echelle Tailwind habituelle ne correspond pas a celle de --space. */
+  --control-size: 2.75rem;
+
   --focus-ring-width: 2px;
   --focus-ring-offset: 3px;
   --header-h: 4rem;

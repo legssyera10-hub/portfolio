@@ -6,7 +6,11 @@
     "skills": "Compétences",
     "experience": "Expérience",
     "education": "Éducation",
-    "contact": "Contact"
+    "contact": "Contact",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "skip": "Aller au contenu",
+    "label": "Navigation principale"
   },
   "language": {
     "toggleLabel": "Changer la langue"
@@ -123,7 +127,8 @@
     "ready": "Disponible pour échanger autour de projets Data, IA et innovation."
   },
   "footer": {
-    "rights": "Copyright {{year}} Legssyer Mohammed Anas. Tous droits réservés."
+    "rights": "Copyright {{year}} Legssyer Mohammed Anas. Tous droits réservés.",
+    "social": "Liens"
   },
   "projectModal": {
     "description": "Description",
@@ -131,5 +136,10 @@
     "close": "Fermer",
     "prev": "Précédent",
     "next": "Suivant"
+  },
+  "theme": {
+    "toggleLabel": "Changer de theme",
+    "light": "Clair",
+    "dark": "Sombre"
   }
 }

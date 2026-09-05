@@ -31,7 +31,7 @@ export const profile = {
     en: 'Open to opportunities in Data & AI',
   } as LocalizedField,
   social: {
-    github: 'https://github.com',
+    github: 'https://github.com/legssyera10-hub',
     linkedin: 'https://www.linkedin.com/in/anas-legssyer',
   },
 }

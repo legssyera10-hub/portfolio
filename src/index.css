@@ -171,7 +171,7 @@
     align-items: center;
     justify-content: center;
     gap: var(--space-2);
-    min-height: 2.75rem; /* 44px — cible tactile */
+    min-height: var(--control-size);
     padding: var(--space-3) var(--space-5);
     border: 1px solid transparent;
     border-radius: var(--radius-sm);
@@ -215,6 +215,30 @@
   }
 
   .btn-secondary:hover:not(:disabled) {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  /* --- Commande carree ou compacte : bascules, bouton de menu ----------- */
+  .control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    height: var(--control-size);
+    min-width: var(--control-size);
+    padding-inline: var(--space-3);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+    background-color: transparent;
+    cursor: pointer;
+    transition:
+      border-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+  }
+
+  .control:hover {
     border-color: var(--color-accent);
     color: var(--color-accent);
   }

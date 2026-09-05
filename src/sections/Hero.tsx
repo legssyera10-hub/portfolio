@@ -32,7 +32,7 @@ export default function Hero() {
         }
 
   return (
-    <section className="above-grain border-b border-border">
+    <section id="top" className="above-grain border-b border-border">
       <div className="container-page pb-section-y pt-7">
         <motion.p {...rise(0)} className="label-mono flex items-center gap-3">
           <span aria-hidden="true" className="inline-block h-2 w-2 rounded-full bg-accent" />

@@ -1,16 +1,45 @@
+import { ReactNode, useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import Header from './Header'
 import Footer from './Footer'
-import { ReactNode } from 'react'
+
+/**
+ * Amene la vue sur l'ancre demandee lors d'une navigation cote client
+ * (le navigateur ne le fait pas de lui-meme avec React Router).
+ */
+function ScrollToHash() {
+  const { pathname, hash } = useLocation()
+
+  useEffect(() => {
+    if (!hash) {
+      window.scrollTo({ top: 0 })
+      return
+    }
+    const target = document.getElementById(hash.slice(1))
+    if (target) target.scrollIntoView({ block: 'start' })
+  }, [pathname, hash])
+
+  return null
+}
 
 export default function Layout({ children }: { children: ReactNode }) {
+  const { t } = useTranslation()
+
   return (
-    <div className="theme-transition min-h-screen flex flex-col">
+    <div className="flex min-h-screen flex-col">
+      <ScrollToHash />
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-gutter focus:top-3 focus:z-50 focus:inline-flex focus:rounded-sm focus:border focus:border-accent focus:bg-surface focus:px-4 focus:py-3 focus:text-sm focus:text-text"
+      >
+        {t('nav.skip')}
+      </a>
       <Header />
-      <main className="flex-1">
+      <main id="main" className="above-grain flex-1">
         {children}
       </main>
       <Footer />
     </div>
   )
 }
-

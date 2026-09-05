@@ -1,30 +1,41 @@
 import { useTranslation } from 'react-i18next'
-import { getCvUrl, openAndDownloadCv } from '../../utils/cv'
+import { profile } from '../../data/profile'
+import { getCvUrl } from '../../utils/cv'
 import { resolveLang } from '../../utils/locale'
 
 export default function Footer() {
-  const year = new Date().getFullYear()
   const { t, i18n } = useTranslation()
   const lang = resolveLang(i18n.language)
-  const link = getCvUrl(lang)
+  const year = new Date().getFullYear()
+
+  const links = [
+    { href: profile.social.linkedin, label: 'LinkedIn', download: false },
+    { href: profile.social.github, label: 'GitHub', download: false },
+    { href: getCvUrl(lang), label: 'CV (PDF)', download: true },
+  ]
+
   return (
-    <footer className="border-t border-slate-200 dark:border-slate-800">
-      <div className="mx-auto max-w-[var(--container)] px-4 py-6 text-sm text-slate-600 dark:text-slate-400 flex flex-col sm:flex-row items-center gap-2 justify-between">
-        <p>{t('footer.rights', { year })}</p>
-        <div className="flex items-center gap-4">
-          <a className="hover:text-primary" href="https://www.linkedin.com/in/anas-legssyer" target="_blank" rel="noreferrer">LinkedIn</a>
-          <a className="hover:text-primary" href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
-          <a
-            className="hover:text-primary"
-            href={link}
-            onClick={(e) => {
-              e.preventDefault()
-              openAndDownloadCv(lang)
-            }}
-          >
-            CV (PDF)
-          </a>
-        </div>
+    <footer className="above-grain border-t border-border">
+      <div className="container-page flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
+        <p className="label-mono">{t('footer.rights', { year })}</p>
+
+        <nav aria-label={t('footer.social')}>
+          <ul className="flex flex-wrap items-center gap-5">
+            {links.map((l) => (
+              <li key={l.label}>
+                <a
+                  href={l.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  {...(l.download ? { download: true } : {})}
+                  className="link-underline text-sm"
+                >
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </footer>
   )

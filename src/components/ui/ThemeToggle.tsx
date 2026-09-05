@@ -1,29 +1,37 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Moon, Sun } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 export default function ThemeToggle() {
-  const [dark, setDark] = useState(false)
-
-  useEffect(() => {
-    const stored = localStorage.getItem('theme')
-    setDark(stored ? stored === 'dark' : true)
-  }, [])
+  const { t } = useTranslation()
+  // Le script inline de index.html a deja pose la classe avant le premier
+  // rendu : on lit l'etat reel du DOM, plus de desynchronisation.
+  const [dark, setDark] = useState(
+    () => typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
+  )
 
   const toggle = () => {
     const next = !dark
     setDark(next)
     document.documentElement.classList.toggle('dark', next)
-    localStorage.setItem('theme', next ? 'dark' : 'light')
+    document.documentElement.style.colorScheme = next ? 'dark' : 'light'
+    try {
+      localStorage.setItem('theme', next ? 'dark' : 'light')
+    } catch {}
   }
 
   return (
     <button
-      aria-label="Toggle theme"
+      type="button"
       onClick={toggle}
-      className="inline-flex items-center gap-2 rounded-md border border-slate-300 dark:border-slate-700 px-3 py-1.5 text-sm hover:border-primary/60 hover:text-primary"
+      aria-label={t('theme.toggleLabel')}
+      aria-pressed={dark}
+      className="control"
     >
-      {dark ? <Sun size={16} /> : <Moon size={16} />}
-      <span className="hidden sm:inline">{dark ? 'Clair' : 'Sombre'}</span>
+      {dark ? <Moon size={15} aria-hidden="true" /> : <Sun size={15} aria-hidden="true" />}
+      <span className="label-mono hidden text-current sm:inline">
+        {dark ? t('theme.dark') : t('theme.light')}
+      </span>
     </button>
   )
 }
