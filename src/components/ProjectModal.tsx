@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-react'
@@ -17,7 +18,14 @@ export default function ProjectModal({ project, lang, onClose }: Props) {
   const reduceMotion = useReducedMotion()
   const [index, setIndex] = useState(0)
   const dialogRef = useRef<HTMLDivElement>(null)
-  const restoreFocusRef = useRef<HTMLElement | null>(null)
+
+  // onClose est recree a chaque rendu du parent. Le garder dans une ref evite
+  // que l'effet ci-dessous ne se rejoue : il recapturerait alors l'element a
+  // refocaliser, qui serait le bouton de fermeture de la modale elle-meme.
+  const onCloseRef = useRef(onClose)
+  useEffect(() => {
+    onCloseRef.current = onClose
+  })
 
   const images = useMemo(() => {
     if (!project) return []
@@ -25,31 +33,28 @@ export default function ProjectModal({ project, lang, onClose }: Props) {
     return Array.from(new Set(list))
   }, [project])
 
-  const next = useCallback(
-    () => setIndex((i) => (images.length ? (i + 1) % images.length : 0)),
-    [images.length]
-  )
-  const prev = useCallback(
-    () => setIndex((i) => (images.length ? (i - 1 + images.length) % images.length : 0)),
-    [images.length]
-  )
+  const next = () => setIndex((i) => (images.length ? (i + 1) % images.length : 0))
+  const prev = () => setIndex((i) => (images.length ? (i - 1 + images.length) % images.length : 0))
 
   useEffect(() => {
     if (!project) return
 
     setIndex(0)
-    restoreFocusRef.current = document.activeElement as HTMLElement
+    const elementARefocaliser = document.activeElement as HTMLElement | null
     const { overflow } = document.body.style
     document.body.style.overflow = 'hidden'
+    const total = images.length
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault()
-        onClose()
+        onCloseRef.current()
         return
       }
-      if (e.key === 'ArrowRight') next()
-      if (e.key === 'ArrowLeft') prev()
+      if (total > 1) {
+        if (e.key === 'ArrowRight') setIndex((i) => (i + 1) % total)
+        if (e.key === 'ArrowLeft') setIndex((i) => (i - 1 + total) % total)
+      }
       if (e.key !== 'Tab' || !dialogRef.current) return
 
       const focusables = dialogRef.current.querySelectorAll<HTMLElement>(
@@ -73,16 +78,21 @@ export default function ProjectModal({ project, lang, onClose }: Props) {
     return () => {
       document.removeEventListener('keydown', onKeyDown)
       document.body.style.overflow = overflow
-      restoreFocusRef.current?.focus()
+      elementARefocaliser?.focus()
     }
-  }, [project, onClose, next, prev])
+    // Une seule dependance : le projet affiche.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [project])
 
   const title = project ? pickLocalized(project.title, lang) : ''
   const description = project
     ? pickLocalized(project.longDescription || project.description, lang)
     : ''
 
-  return (
+  // Rendue dans un portail : les sections portent .above-grain
+  // (position relative + z-index), qui creerait un contexte d'empilement
+  // emprisonnant la modale sous l'en-tete.
+  return createPortal(
     <AnimatePresence>
       {project && (
         <motion.div
@@ -222,6 +232,7 @@ export default function ProjectModal({ project, lang, onClose }: Props) {
           </div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   )
 }

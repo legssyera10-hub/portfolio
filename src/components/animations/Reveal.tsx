@@ -63,7 +63,16 @@ export default function Reveal({
     return (
       <Tag
         className={className}
-        style={{ overflow: 'hidden', paddingBottom: '0.12em', marginBottom: '-0.12em' }}
+        // Marge haute ET basse : sans la premiere, le cache ecrete les
+        // accents des capitales (A grave, E aigu) ; sans la seconde, les
+        // jambages. Les marges negatives annulent l'effet sur la mise en page.
+        style={{
+          overflow: 'hidden',
+          paddingTop: '0.18em',
+          marginTop: '-0.18em',
+          paddingBottom: '0.14em',
+          marginBottom: '-0.14em',
+        }}
         initial="masque"
         whileInView="revele"
         viewport={VIEWPORT}
