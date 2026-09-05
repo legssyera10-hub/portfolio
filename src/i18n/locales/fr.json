@@ -141,5 +141,10 @@
     "toggleLabel": "Changer de theme",
     "light": "Clair",
     "dark": "Sombre"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "text": "Cette adresse ne correspond à aucune page du site.",
+    "back": "Retour à l'accueil"
   }
 }

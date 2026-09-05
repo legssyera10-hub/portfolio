@@ -1,66 +1,77 @@
 import { useTranslation } from 'react-i18next'
 import { profile } from '../data/profile'
-import WordReveal from '../components/animations/WordReveal'
 import Reveal from '../components/animations/Reveal'
-import Typewriter from '../components/animations/Typewriter'
-import CircuitRevealImage from '../components/animations/CircuitRevealImage'
+import SectionHeader from '../components/ui/SectionHeader'
+import { STAGGER } from '../lib/motion'
 import { pickLocalized, resolveLang } from '../utils/locale'
 
 export default function AboutSection() {
   const { t, i18n } = useTranslation()
   const lang = resolveLang(i18n.language)
-  const paragraphs = (t('about.paragraphs', { returnObjects: true, name: profile.name, role: pickLocalized(profile.role, lang) }) as string[]) || []
+
+  const paragraphs =
+    (t('about.paragraphs', {
+      returnObjects: true,
+      name: profile.name,
+      role: pickLocalized(profile.role, lang),
+    }) as string[]) || []
   const expertise = (t('about.expertise', { returnObjects: true }) as string[]) || []
 
   return (
-    <section id="about" className="mx-auto max-w-[var(--container)] px-4 py-20">
-      <div className="text-center mb-12">
-        <WordReveal text={t('about.title')} className="text-3xl md:text-5xl font-extrabold" />
-        <div className="mt-3 text-slate-400">
-          <Typewriter as="p" text={t('about.subtitle')} speed={28} />
-        </div>
-      </div>
+    <section id="about" className="above-grain border-b border-border py-section-y">
+      <div className="container-page">
+        <SectionHeader
+          index={1}
+          eyebrow={t('nav.about')}
+          title={t('about.title')}
+          subtitle={t('about.subtitle')}
+        />
 
-      <div className="grid gap-10 md:grid-cols-2 items-start">
-        {/* Photo card */}
-        <div className="relative mx-auto w-full max-w-sm">
-          <div className="card shadow-xl ring-0 overflow-hidden">
-            <CircuitRevealImage
-              src={profile.aboutPhoto ?? profile.photo}
-              alt={profile.name}
-              height={300}
-              imageScale={profile.aboutPhotoScale ?? profile.photoScale ?? 1}
-              variant="blurFade"
-            />
+        <div className="grid gap-7 md:grid-cols-12 md:gap-6">
+          <div className="md:col-span-7">
+            {paragraphs.map((paragraph, i) => (
+              <Reveal key={i} delay={i * STAGGER}>
+                <p className={`max-w-measure text-text-secondary ${i > 0 ? 'mt-4' : ''}`}>
+                  {paragraph}
+                </p>
+              </Reveal>
+            ))}
           </div>
-          {/* Decorative bubbles */}
-          <span className="pointer-events-none absolute -top-4 -right-4 h-20 w-20 rounded-full bg-primary/30 blur-sm" />
-          <span className="pointer-events-none absolute -bottom-6 -left-6 h-24 w-24 rounded-full bg-accent/30 blur" />
-        </div>
 
-        {/* Text content */}
-        <Reveal>
-          {paragraphs.map((p, idx) => (
-            <p key={idx} className={`text-lg leading-relaxed text-slate-700 dark:text-slate-300 ${idx > 0 ? 'mt-4' : ''}`}>
-              {p}
-            </p>
-          ))}
-
-          <div className="mt-8">
-            <h3 className="text-xl font-semibold">{t('about.expertiseTitle')}</h3>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              {expertise.map((e, i) => (
-                <Reveal key={e} delay={i * 0.08}>
-                  <div className="flex items-center gap-2 rounded-xl border border-slate-700/60 bg-slate-900/40 px-4 py-3">
-                    <span className="h-2 w-2 rounded-full bg-primary inline-block" />
-                    <span className="text-slate-800 dark:text-slate-200">{e}</span>
-                  </div>
-                </Reveal>
-              ))}
+          <Reveal delay={STAGGER} className="md:col-span-4 md:col-start-9" as="figure">
+            <div className="plate">
+              <img
+                src={profile.aboutPhoto}
+                alt={t('hero.portraitAlt')}
+                width={800}
+                height={1134}
+                loading="lazy"
+                decoding="async"
+                className="aspect-[4/5] w-full object-cover"
+              />
             </div>
-          </div>
+          </Reveal>
+        </div>
 
-        </Reveal>
+        {/* Domaines d'expertise — index a filets, pas des cartes */}
+        <div className="mt-8">
+          <Reveal>
+            <h3 className="font-display text-lg tracking-title">{t('about.expertiseTitle')}</h3>
+          </Reveal>
+
+          <ul className="mt-5 grid gap-x-6 sm:grid-cols-2">
+            {expertise.map((item, i) => (
+              <Reveal key={item} delay={i * STAGGER} as="li" className="border-t border-border">
+                <div className="flex items-baseline gap-4 py-3">
+                  <span className="label-mono text-accent">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <span className="text-text">{item}</span>
+                </div>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   )

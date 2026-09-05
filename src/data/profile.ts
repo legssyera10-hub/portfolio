@@ -17,7 +17,7 @@ export const profile = {
   // Zoom de la photo (1 = normal, 1.2 = 20% plus zoome)
   photoScale: 1.25,
   // Photo dediee a la section About
-  aboutPhoto: '/about-profile.jpg',
+  aboutPhoto: '/about-portrait.jpg',
   aboutPhotoScale: 1.25,
   // Contact info (a personnaliser)
   email: 'mohammed-anas.legssyer@uir.ac.ma',

@@ -1,64 +1,80 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { projects } from '../data/projects'
-import ProjectCard from './ProjectCard'
-import WordReveal from '../components/animations/WordReveal'
+import ProjectEntry from './ProjectCard'
+import ProjectModal from '../components/ProjectModal'
 import Reveal from '../components/animations/Reveal'
-import Typewriter from '../components/animations/Typewriter'
+import SectionHeader from '../components/ui/SectionHeader'
 import { resolveLang } from '../utils/locale'
 
-const cats: ('all' | 'ai' | 'web' | 'data')[] = ['all', 'ai', 'web', 'data']
-
-function Chip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
-  return (
-    <button
-      onClick={onClick}
-      className={`rounded-full px-5 py-2 text-sm transition-colors border ${
-        active
-          ? 'bg-primary text-white border-primary'
-          : 'bg-slate-900/40 text-slate-200 border-slate-700/60 hover:border-primary/60 hover:text-primary'
-      }`}
-    >
-      {children}
-    </button>
-  )
-}
+const CATEGORIES = ['all', 'ai', 'web', 'data'] as const
+type Category = (typeof CATEGORIES)[number]
 
 export default function ProjectsSection() {
   const { t, i18n } = useTranslation()
   const lang = resolveLang(i18n.language)
-  const [filter, setFilter] = useState<(typeof cats)[number]>('all')
+  const [filter, setFilter] = useState<Category>('all')
+  const [openIndex, setOpenIndex] = useState<number | null>(null)
+
   const filtered = useMemo(
     () => (filter === 'all' ? projects : projects.filter((p) => p.category === filter)),
     [filter]
   )
 
   return (
-    <section id="projects" className="mx-auto max-w-[var(--container)] px-4 py-20">
-      <div className="text-center mb-10">
-        <WordReveal text={t('projects.title')} className="text-3xl md:text-5xl font-extrabold" />
-        <div className="mt-3 text-slate-400">
-          <Typewriter as="p" text={t('projects.subtitle')} speed={28} />
+    <section id="projects" className="above-grain border-b border-border py-section-y">
+      <div className="container-page">
+        <SectionHeader
+          index={3}
+          eyebrow={t('nav.projects')}
+          title={t('projects.title')}
+          subtitle={t('projects.subtitle')}
+        />
+
+        <Reveal>
+          <div
+            role="group"
+            aria-label={t('projects.title')}
+            className="flex flex-wrap gap-x-5 gap-y-2"
+          >
+            {CATEGORIES.map((c) => {
+              const isActive = filter === c
+              return (
+                <button
+                  key={c}
+                  type="button"
+                  onClick={() => setFilter(c)}
+                  aria-pressed={isActive}
+                  className={`border-b py-1 text-sm transition-colors duration-fast ease-out hover:text-accent ${
+                    isActive ? 'border-accent text-accent' : 'border-transparent text-text-secondary'
+                  }`}
+                >
+                  {t(`projects.filters.${c}`)}
+                </button>
+              )
+            })}
+          </div>
+        </Reveal>
+
+        <div className="mt-5">
+          {filtered.map((project, i) => (
+            <ProjectEntry
+              key={project.title.fr}
+              project={project}
+              index={i}
+              lang={lang}
+              onOpen={() => setOpenIndex(projects.indexOf(project))}
+            />
+          ))}
         </div>
       </div>
 
-      <Reveal>
-        <div className="flex flex-wrap items-center justify-center gap-3 mb-10">
-          {cats.map((c) => (
-            <Chip key={c} active={filter === c} onClick={() => setFilter(c)}>
-              {t(`projects.filters.${c === 'all' ? 'all' : c}`)}
-            </Chip>
-          ))}
-        </div>
-      </Reveal>
-
-      <Reveal>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((p) => (
-            <ProjectCard key={p.title.fr} project={p} lang={lang} />
-          ))}
-        </div>
-      </Reveal>
+      {/* Une seule modale pour toute la section, au lieu d'une par carte */}
+      <ProjectModal
+        project={openIndex === null ? null : projects[openIndex]}
+        lang={lang}
+        onClose={() => setOpenIndex(null)}
+      />
     </section>
   )
 }

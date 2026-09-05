@@ -1,150 +1,227 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { Project } from '../data/projects'
 import { Lang, pickLocalized } from '../utils/locale'
+import { DUR_BASE, EASE_OUT } from '../lib/motion'
 
-const iconMap: Record<string, string> = {
-  python: '/icons/python.svg',
-  react: '/icons/react.svg',
-  fastapi: '/icons/fastapi.svg',
-  mongodb: '/icons/mongo.svg',
-  mongo: '/icons/mongo.svg',
-  tailwind: '/icons/html5.svg',
-  pandas: '/icons/pandas.svg',
-  numpy: '/icons/numpy.svg',
-  java: '/icons/java.svg',
-  javascript: '/icons/js.svg',
-  typescript: '/icons/js.svg',
-  php: '/icons/php.svg',
-  wordpress: '/icons/php.svg',
-  docker: '/icons/docker.svg',
-  csharp: '/icons/csharp.svg',
-  oracle: '/icons/oracle.svg',
-  postgres: '/icons/postgres.svg',
-  postgresql: '/icons/postgres.svg',
-  pytorch: '/icons/pytorch.svg',
-  tensorflow: '/icons/tensorflow.svg',
-  scikitlearn: '/icons/python.svg',
+type Props = {
+  project: Project | null
+  lang: Lang
+  onClose: () => void
 }
 
-function techIcon(name: string) {
-  const key = name.toLowerCase().replace(/[^a-z0-9]+/g, '')
-  return iconMap[key]
-}
-
-export default function ProjectModal({ project, open, onClose, lang }: { project: Project; open: boolean; onClose: () => void; lang: Lang }) {
+export default function ProjectModal({ project, lang, onClose }: Props) {
   const { t } = useTranslation()
+  const reduceMotion = useReducedMotion()
+  const [index, setIndex] = useState(0)
+  const dialogRef = useRef<HTMLDivElement>(null)
+  const restoreFocusRef = useRef<HTMLElement | null>(null)
+
   const images = useMemo(() => {
-    const list = project.screenshots && project.screenshots.length > 0 ? project.screenshots : (project.image ? [project.image] : [])
-    return list
+    if (!project) return []
+    const list = [project.image, ...(project.screenshots ?? [])].filter(Boolean) as string[]
+    return Array.from(new Set(list))
   }, [project])
 
-  const [idx, setIdx] = useState(0)
+  const next = useCallback(
+    () => setIndex((i) => (images.length ? (i + 1) % images.length : 0)),
+    [images.length]
+  )
+  const prev = useCallback(
+    () => setIndex((i) => (images.length ? (i - 1 + images.length) % images.length : 0)),
+    [images.length]
+  )
 
   useEffect(() => {
-    if (!open) return
-    setIdx(0)
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
-      if (e.key === 'ArrowRight') setIdx((i) => (i + 1) % Math.max(images.length, 1))
-      if (e.key === 'ArrowLeft') setIdx((i) => (i - 1 + Math.max(images.length, 1)) % Math.max(images.length, 1))
+    if (!project) return
+
+    setIndex(0)
+    restoreFocusRef.current = document.activeElement as HTMLElement
+    const { overflow } = document.body.style
+    document.body.style.overflow = 'hidden'
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        onClose()
+        return
+      }
+      if (e.key === 'ArrowRight') next()
+      if (e.key === 'ArrowLeft') prev()
+      if (e.key !== 'Tab' || !dialogRef.current) return
+
+      const focusables = dialogRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled])'
+      )
+      if (!focusables.length) return
+      const first = focusables[0]
+      const last = focusables[focusables.length - 1]
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault()
+        first.focus()
+      }
     }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [open, images.length, onClose])
 
-  if (!open) return null
+    document.addEventListener('keydown', onKeyDown)
+    dialogRef.current?.querySelector<HTMLElement>('button')?.focus()
 
-  const title = pickLocalized(project.title, lang)
-  const description = pickLocalized(project.longDescription || project.description, lang)
-  const codeLabel = t('projects.buttons.code')
-  const demoLabel = t('projects.buttons.demo')
+    return () => {
+      document.removeEventListener('keydown', onKeyDown)
+      document.body.style.overflow = overflow
+      restoreFocusRef.current?.focus()
+    }
+  }, [project, onClose, next, prev])
+
+  const title = project ? pickLocalized(project.title, lang) : ''
+  const description = project
+    ? pickLocalized(project.longDescription || project.description, lang)
+    : ''
 
   return (
-    <div className="fixed inset-0 z-50">
-      <div className="absolute inset-0 bg-black/60" onClick={onClose} />
-      <div className="absolute inset-0 flex items-start justify-center overflow-auto p-2 md:p-6" onClick={onClose}>
-        <div className="w-full max-w-6xl rounded-xl bg-slate-900 text-slate-100 shadow-2xl" onClick={(e) => e.stopPropagation()}>
-          <div className="flex items-center justify-between border-b border-slate-700 px-6 py-4">
-            <h2 className="text-2xl font-bold">{title}</h2>
-            <button aria-label={t('projectModal.close')} className="rounded-md px-2 py-1 hover:bg-slate-800" onClick={onClose}>
-              x
-            </button>
-          </div>
-          {images.length > 0 && (
-            <div className="px-6 pt-5">
-              <div className="relative overflow-hidden rounded-lg bg-slate-800">
-                <img src={images[idx]} alt={title} className="w-full max-h-[520px] object-cover" onError={(e)=>{(e.currentTarget as HTMLImageElement).style.display='none'}} />
-                {images.length > 1 && (
-                  <>
-                    <button aria-label={t('projectModal.prev')} className="absolute left-3 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-black/40 hover:bg-black/60 flex items-center justify-center" onClick={() => setIdx((i)=> (i-1+images.length)%images.length)}>{'<'}</button>
-                    <button aria-label={t('projectModal.next')} className="absolute right-3 top-1/2 -translate-y-1/2 h-10 w-10 rounded-full bg-black/40 hover:bg-black/60 flex items-center justify-center" onClick={() => setIdx((i)=> (i+1)%images.length)}>{'>'}</button>
-                  </>
-                )}
+    <AnimatePresence>
+      {project && (
+        <motion.div
+          className="fixed inset-0 z-50 overflow-y-auto"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: DUR_BASE, ease: EASE_OUT }}
+        >
+          <div
+            className="fixed inset-0 bg-text/40 backdrop-blur-[2px]"
+            onClick={onClose}
+            aria-hidden="true"
+          />
+
+          <div className="relative flex min-h-full items-start justify-center p-4 md:p-6">
+            <motion.div
+              ref={dialogRef}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="modale-projet-titre"
+              className="w-full max-w-container border border-border bg-bg shadow-overlay"
+              initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
+              transition={{ duration: DUR_BASE, ease: EASE_OUT }}
+            >
+              <div className="flex items-start justify-between gap-5 border-b border-border px-5 py-4">
+                <div>
+                  <p className="label-mono">{t(`projects.categoryLabels.${project.category}`)}</p>
+                  <h2
+                    id="modale-projet-titre"
+                    className="mt-1 font-display text-lg tracking-title"
+                  >
+                    {title}
+                  </h2>
+                </div>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label={t('projectModal.close')}
+                  className="control shrink-0"
+                >
+                  <X size={18} aria-hidden="true" />
+                </button>
               </div>
-              {images.length > 1 && (
-                <div className="mt-3 flex gap-2 overflow-x-auto py-1">
-                  {images.map((src, i) => (
-                    <button key={src+String(i)} className={`h-16 w-24 rounded-md overflow-hidden border ${i===idx? 'border-primary':'border-slate-700'}`} onClick={()=>setIdx(i)}>
-                      <img src={src} alt="miniature" className="h-full w-full object-cover" />
-                    </button>
-                  ))}
+
+              {images.length > 0 && (
+                <div className="px-5 pt-5">
+                  <div className="plate relative overflow-hidden">
+                    <img
+                      src={images[index]}
+                      alt={title}
+                      width={1400}
+                      height={875}
+                      decoding="async"
+                      className="max-h-[60vh] w-full object-contain"
+                    />
+                    {images.length > 1 && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={prev}
+                          aria-label={t('projectModal.prev')}
+                          className="control absolute left-3 top-1/2 -translate-y-1/2 bg-bg"
+                        >
+                          <ChevronLeft size={18} aria-hidden="true" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={next}
+                          aria-label={t('projectModal.next')}
+                          className="control absolute right-3 top-1/2 -translate-y-1/2 bg-bg"
+                        >
+                          <ChevronRight size={18} aria-hidden="true" />
+                        </button>
+                      </>
+                    )}
+                  </div>
+
+                  {images.length > 1 && (
+                    <p className="label-mono mt-3" aria-live="polite">
+                      {index + 1} / {images.length}
+                    </p>
+                  )}
                 </div>
               )}
-            </div>
-          )}
 
-          <div className="px-6 py-5">
-            <h3 className="text-xl font-semibold mb-2">{t('projectModal.description')}</h3>
-            <p className="text-slate-300 leading-relaxed">
-              {description}
-            </p>
+              <div className="grid gap-5 px-5 py-5 md:grid-cols-12 md:gap-6">
+                <div className="md:col-span-7">
+                  <h3 className="label-mono">{t('projectModal.description')}</h3>
+                  <p className="mt-3 text-text-secondary">{description}</p>
 
-            {project.tech?.length ? (
-              <>
-                <h3 className="text-xl font-semibold mt-6 mb-3">{t('projectModal.tech')}</h3>
-                <div className="flex flex-wrap gap-2">
-                  {project.tech.map((tname) => {
-                    const icon = techIcon(tname)
-                    return (
-                      <span key={tname} className="inline-flex items-center gap-2 text-xs rounded-full border border-slate-700 px-3 py-1.5">
-                        {icon ? <img src={icon} alt="" className="h-4 w-4" /> : null}
-                        <span>{tname}</span>
-                      </span>
-                    )
-                  })}
+                  {(project.github || project.demo) && (
+                    <div className="mt-5 flex flex-wrap items-center gap-5">
+                      {project.github && (
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="link-underline inline-flex items-center gap-1 text-sm"
+                        >
+                          {t('projects.buttons.code')}
+                          <ArrowUpRight size={14} aria-hidden="true" />
+                        </a>
+                      )}
+                      {project.demo && (
+                        <a
+                          href={project.demo}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="link-underline inline-flex items-center gap-1 text-sm"
+                        >
+                          {t('projects.buttons.demo')}
+                          <ArrowUpRight size={14} aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
+                  )}
                 </div>
-              </>
-            ) : null}
 
-            {(project.github || project.demo) && (
-              <div className="mt-6 flex items-center gap-3">
-                {project.github && (
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-md border border-slate-700/60 bg-slate-800 px-4 py-2 text-sm hover:border-primary/60 hover:text-primary"
-                  >
-                    <img src="/icons/github.svg" alt="GitHub" className="h-4 w-4" />
-                    <span>{codeLabel}</span>
-                  </a>
-                )}
-                {project.demo && (
-                  <a
-                    href={project.demo}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-md border border-slate-700/60 bg-slate-800 px-4 py-2 text-sm hover:border-primary/60 hover:text-primary"
-                  >
-                    <span>{demoLabel}</span>
-                  </a>
-                )}
+                <div className="md:col-span-4 md:col-start-9">
+                  <h3 className="label-mono">{t('projectModal.tech')}</h3>
+                  <ul className="mt-3">
+                    {project.tech.map((tech) => (
+                      <li
+                        key={tech}
+                        className="border-t border-border py-2 text-sm text-text-secondary"
+                      >
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-            )}
+            </motion.div>
           </div>
-        </div>
-      </div>
-    </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   )
 }

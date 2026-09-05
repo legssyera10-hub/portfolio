@@ -1,6 +1,7 @@
 import { ReactNode, useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { Toaster } from 'react-hot-toast'
 import Header from './Header'
 import Footer from './Footer'
 
@@ -40,6 +41,13 @@ export default function Layout({ children }: { children: ReactNode }) {
         {children}
       </main>
       <Footer />
+      <Toaster
+        position="bottom-right"
+        toastOptions={{
+          className: 'toast',
+          duration: 5000,
+        }}
+      />
     </div>
   )
 }

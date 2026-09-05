@@ -141,5 +141,10 @@
     "toggleLabel": "Switch theme",
     "light": "Light",
     "dark": "Dark"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This address does not match any page on this site.",
+    "back": "Back to home"
   }
 }

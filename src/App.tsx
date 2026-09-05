@@ -1,20 +1,26 @@
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import Layout from './components/layout/Layout'
 import Home from './pages/Home'
-import About from './pages/About'
-import Projects from './pages/Projects'
-import Contact from './pages/Contact'
-import Experience from './pages/Experience'
+import NotFound from './pages/NotFound'
+
+// Le site est une page unique. Les anciennes routes rendaient exactement le
+// meme contenu que la page d'accueil : elles renvoient desormais vers l'ancre
+// correspondante, ce qui supprime le contenu duplique.
+const LEGACY = ['about', 'projects', 'experience', 'contact']
 
 export default function App() {
   return (
     <Layout>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/projects" element={<Projects />} />
-        <Route path="/experience" element={<Experience />} />
-        <Route path="/contact" element={<Contact />} />
+        {LEGACY.map((section) => (
+          <Route
+            key={section}
+            path={`/${section}`}
+            element={<Navigate to={`/#${section}`} replace />}
+          />
+        ))}
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </Layout>
   )
