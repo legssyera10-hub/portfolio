@@ -6,6 +6,7 @@ import { ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { Project } from '../data/projects'
 import { Lang, pickLocalized } from '../utils/locale'
 import { DUR_BASE, EASE_OUT } from '../lib/motion'
+import PipelineCover from './ui/PipelineCover'
 
 type Props = {
   project: Project | null
@@ -89,9 +90,9 @@ export default function ProjectModal({ project, lang, onClose }: Props) {
     ? pickLocalized(project.longDescription || project.description, lang)
     : ''
 
-  // Rendue dans un portail : les sections portent .above-grain
-  // (position relative + z-index), qui creerait un contexte d'empilement
-  // emprisonnant la modale sous l'en-tete.
+  // Rendue dans un portail : un contexte d'empilement cree par une section
+  // (transform des revelations au defilement) emprisonnerait la modale sous
+  // l'en-tete.
   return createPortal(
     <AnimatePresence>
       {project && (
@@ -114,7 +115,7 @@ export default function ProjectModal({ project, lang, onClose }: Props) {
               role="dialog"
               aria-modal="true"
               aria-labelledby="modale-projet-titre"
-              className="w-full max-w-container border border-border bg-bg shadow-overlay"
+              className="w-full max-w-[64rem] overflow-hidden rounded-md border border-border bg-surface shadow-overlay"
               initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
@@ -125,7 +126,7 @@ export default function ProjectModal({ project, lang, onClose }: Props) {
                   <p className="label-mono">{t(`projects.categoryLabels.${project.category}`)}</p>
                   <h2
                     id="modale-projet-titre"
-                    className="mt-1 font-display text-lg tracking-title"
+                    className="title mt-1 text-lg"
                   >
                     {title}
                   </h2>
@@ -149,7 +150,7 @@ export default function ProjectModal({ project, lang, onClose }: Props) {
                       width={1400}
                       height={875}
                       decoding="async"
-                      className="max-h-[60vh] w-full object-contain"
+                      className="max-h-[60vh] w-full bg-surface-raised object-contain"
                     />
                     {images.length > 1 && (
                       <>
@@ -157,7 +158,7 @@ export default function ProjectModal({ project, lang, onClose }: Props) {
                           type="button"
                           onClick={prev}
                           aria-label={t('projectModal.prev')}
-                          className="control absolute left-3 top-1/2 -translate-y-1/2 bg-bg"
+                          className="control absolute left-3 top-1/2 -translate-y-1/2"
                         >
                           <ChevronLeft size={18} aria-hidden="true" />
                         </button>
@@ -165,7 +166,7 @@ export default function ProjectModal({ project, lang, onClose }: Props) {
                           type="button"
                           onClick={next}
                           aria-label={t('projectModal.next')}
-                          className="control absolute right-3 top-1/2 -translate-y-1/2 bg-bg"
+                          className="control absolute right-3 top-1/2 -translate-y-1/2"
                         >
                           <ChevronRight size={18} aria-hidden="true" />
                         </button>
@@ -181,19 +182,27 @@ export default function ProjectModal({ project, lang, onClose }: Props) {
                 </div>
               )}
 
+              {images.length === 0 && project.pipeline && (
+                <div className="px-5 pt-5">
+                  <div className="plate">
+                    <PipelineCover steps={project.pipeline} caption={t('projects.noImage')} />
+                  </div>
+                </div>
+              )}
+
               <div className="grid gap-5 px-5 py-5 md:grid-cols-12 md:gap-6">
                 <div className="md:col-span-7">
                   <h3 className="label-mono">{t('projectModal.description')}</h3>
-                  <p className="mt-3 text-text-secondary">{description}</p>
+                  <p className="mt-3 max-w-measure text-text-secondary">{description}</p>
 
                   {(project.github || project.demo) && (
-                    <div className="mt-5 flex flex-wrap items-center gap-5">
+                    <div className="mt-6 flex flex-wrap items-center gap-3">
                       {project.github && (
                         <a
                           href={project.github}
                           target="_blank"
                           rel="noreferrer"
-                          className="link-underline inline-flex items-center gap-1 text-sm"
+                          className="btn btn-secondary"
                         >
                           {t('projects.buttons.code')}
                           <ArrowUpRight size={14} aria-hidden="true" />
@@ -204,7 +213,7 @@ export default function ProjectModal({ project, lang, onClose }: Props) {
                           href={project.demo}
                           target="_blank"
                           rel="noreferrer"
-                          className="link-underline inline-flex items-center gap-1 text-sm"
+                          className="btn btn-primary"
                         >
                           {t('projects.buttons.demo')}
                           <ArrowUpRight size={14} aria-hidden="true" />
@@ -216,12 +225,9 @@ export default function ProjectModal({ project, lang, onClose }: Props) {
 
                 <div className="md:col-span-4 md:col-start-9">
                   <h3 className="label-mono">{t('projectModal.tech')}</h3>
-                  <ul className="mt-3">
+                  <ul className="mt-3 flex flex-wrap gap-2">
                     {project.tech.map((tech) => (
-                      <li
-                        key={tech}
-                        className="border-t border-border py-2 text-sm text-text-secondary"
-                      >
+                      <li key={tech} className="tag bg-bg">
                         {tech}
                       </li>
                     ))}

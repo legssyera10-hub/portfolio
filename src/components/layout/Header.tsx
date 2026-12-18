@@ -1,29 +1,24 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Menu, X } from 'lucide-react'
+import { FileText, Menu, X } from 'lucide-react'
 import ThemeToggle from '../ui/ThemeToggle'
 import LanguageToggle from '../ui/LanguageToggle'
-import { profile, initialsFromName } from '../../data/profile'
-import useActiveSection from '../../hooks/useActiveSection'
+import StationLine from './StationLine'
+import StationBar from './StationBar'
+import { profile } from '../../data/profile'
+import { getCvUrl } from '../../utils/cv'
+import { resolveLang } from '../../utils/locale'
 
-const NAV = [
-  { id: 'top', key: 'home' },
-  { id: 'about', key: 'about' },
-  { id: 'skills', key: 'skills' },
-  { id: 'projects', key: 'projects' },
-  { id: 'experience', key: 'experience' },
-  { id: 'education', key: 'education' },
-  { id: 'contact', key: 'contact' },
-] as const
+type Props = {
+  active: string | null
+  progress: number
+  hrefFor: (id: string) => string
+}
 
-const SECTION_IDS = NAV.map((n) => n.id)
-
-export default function Header() {
-  const { t } = useTranslation()
-  const { pathname } = useLocation()
-  const isHome = pathname === '/'
-  const active = useActiveSection(isHome ? SECTION_IDS : [])
+export default function Header({ active, progress, hrefFor }: Props) {
+  const { t, i18n } = useTranslation()
+  const lang = resolveLang(i18n.language)
   const [open, setOpen] = useState(false)
 
   const panelRef = useRef<HTMLDivElement>(null)
@@ -80,47 +75,45 @@ export default function Header() {
     return () => mq.removeEventListener('change', onChange)
   }, [])
 
-  const hrefFor = (id: string) => (isHome ? `#${id}` : `/#${id}`)
+  const brand = (
+    <>
+      <span aria-hidden="true" className="node node-active" />
+      <span className="title truncate text-base">
+        {/* Nom complet, sauf entre lg et xl ou la ligne de navigation a besoin de place */}
+        <span className="hidden sm:inline lg:hidden xl:inline">{profile.firstName} </span>
+        <span className="sm:hidden lg:inline xl:hidden">M. A. </span>
+        {profile.lastName}
+      </span>
+    </>
+  )
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-bg">
-      <div className="container-page flex min-h-header-h items-center gap-5">
+      <div className="container-page flex min-h-header-h items-center gap-4">
         <Link
           to="/"
           aria-label={profile.name}
-          className="shrink-0 whitespace-nowrap font-display text-md tracking-title text-text transition-colors duration-fast ease-out hover:text-accent"
+          className="flex min-w-0 items-center gap-3 text-text transition-colors duration-fast ease-out hover:text-accent lg:shrink-0"
         >
-          {/* Sous 640px, le monogramme : le nom complet deborderait la barre */}
-          <span aria-hidden="true" className="xl:hidden">{initialsFromName(profile.name)}</span>
-          <span aria-hidden="true" className="hidden xl:inline">{profile.name}</span>
+          {brand}
         </Link>
 
-        <nav aria-label={t('nav.label')} className="ml-auto hidden lg:block">
-          <ul className="flex items-center gap-5">
-            {NAV.map((n) => {
-              const isActive = isHome && active === n.id
-              return (
-                <li key={n.id}>
-                  <a
-                    href={hrefFor(n.id)}
-                    aria-current={isActive ? 'true' : undefined}
-                    className={`whitespace-nowrap border-b py-1 text-sm transition-colors duration-fast ease-out hover:text-accent ${
-                      isActive
-                        ? 'border-accent text-accent'
-                        : 'border-transparent text-text-secondary'
-                    }`}
-                  >
-                    {t(`nav.${n.key}`)}
-                  </a>
-                </li>
-              )
-            })}
-          </ul>
+        <nav aria-label={t('nav.label')} className="ml-6 hidden lg:block xl:ml-9">
+          <StationBar active={active} progress={progress} hrefFor={hrefFor} />
         </nav>
 
-        <div className="ml-auto flex shrink-0 items-center gap-2 lg:ml-5">
+        <div className="ml-auto flex shrink-0 items-center gap-2">
           <LanguageToggle />
           <ThemeToggle />
+          <a
+            href={getCvUrl(lang)}
+            target="_blank"
+            rel="noreferrer"
+            className="btn btn-primary ml-2 hidden sm:inline-flex"
+          >
+            <FileText size={15} aria-hidden="true" />
+            {t('header.cv')}
+          </a>
           <button
             ref={triggerRef}
             type="button"
@@ -135,7 +128,15 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Panneau de navigation mobile — pleine page, traite en sommaire */}
+      {/* Sous le point de rupture, la ligne devient une barre de progression */}
+      <span aria-hidden="true" className="absolute inset-x-0 -bottom-px h-[2px] lg:hidden">
+        <span
+          className="block h-full origin-left bg-accent transition-transform duration-fast ease-out"
+          style={{ transform: `scaleX(${progress})` }}
+        />
+      </span>
+
+      {/* Panneau de navigation mobile : la meme ligne, a grande echelle */}
       {open && (
         <div
           id="menu-mobile"
@@ -145,8 +146,8 @@ export default function Header() {
           aria-label={t('nav.label')}
           className="fixed inset-0 z-50 flex flex-col bg-bg lg:hidden"
         >
-          <div className="container-page flex h-header-h shrink-0 items-center border-b border-border">
-            <span className="truncate font-display text-md tracking-title">{profile.name}</span>
+          <div className="container-page flex h-header-h shrink-0 items-center gap-4 border-b border-border">
+            <span className="flex min-w-0 items-center gap-3">{brand}</span>
             <button
               type="button"
               onClick={close}
@@ -157,26 +158,22 @@ export default function Header() {
             </button>
           </div>
 
-          <nav aria-label={t('nav.label')} className="container-page flex-1 overflow-y-auto py-5">
-            <ul>
-              {NAV.map((n, i) => (
-                <li key={n.id} className="border-b border-border">
-                  <a
-                    href={hrefFor(n.id)}
-                    onClick={close}
-                    aria-current={isHome && active === n.id ? 'true' : undefined}
-                    className="flex items-baseline gap-4 py-4 transition-colors duration-fast ease-out hover:text-accent"
-                  >
-                    <span className="label-mono">
-                      {String(i + 1).padStart(2, '0')}
-                    </span>
-                    <span className="font-display text-xl tracking-title">
-                      {t(`nav.${n.key}`)}
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+          <nav aria-label={t('nav.label')} className="container-page flex-1 overflow-y-auto py-6">
+            <StationLine
+              active={active}
+              progress={progress}
+              hrefFor={hrefFor}
+              onNavigate={() => setOpen(false)}
+            />
+            <a
+              href={getCvUrl(lang)}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn-primary mt-7 w-full sm:hidden"
+            >
+              <FileText size={15} aria-hidden="true" />
+              {t('header.cv')}
+            </a>
           </nav>
         </div>
       )}

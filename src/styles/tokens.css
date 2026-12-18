@@ -1,5 +1,6 @@
 /* ============================================================================
-   SYSTEME DE DESIGN — Direction "Papier technique"
+   SYSTEME DE DESIGN — Direction "Ligne"
+   Une page lue comme une ligne de donnees : stations, noeuds, progression.
    Source unique de verite. Aucune valeur brute ne doit etre ecrite dans les
    composants : tout passe par ces tokens (via les utilitaires Tailwind qui les
    consomment, cf. tailwind.config.js).
@@ -7,60 +8,67 @@
    ========================================================================== */
 
 :root {
-  /* --- Couleur — mode clair (papier) ------------------------------------ */
-  --color-bg: #fbfaf8;
+  /* --- Couleur — mode clair (porcelaine) -------------------------------- */
+  --color-bg: #f3f4f7;
   --color-surface: #ffffff;
-  --color-surface-raised: #f4f2ed;
-  --color-border: #e4e1da;
-  --color-border-strong: #c9c4b9;
+  --color-surface-raised: #e9ebf0;
+  --color-border: #dcdee6;
+  --color-border-strong: #b9bdca;
 
-  --color-text: #1a1a17;           /* 16.72:1 sur --color-bg  AAA */
-  --color-text-secondary: #6b6862; /*  5.32:1 sur --color-bg  AA  */
-  --color-text-tertiary: #8f8b83;  /*  3.55:1 — reserve aux non-textes */
+  --color-text: #12141c;           /* 16.7:1 sur --color-bg  AAA */
+  --color-text-secondary: #535869; /*  6.4:1 sur --color-bg  AA  */
+  --color-text-tertiary: #868a99;  /*  3.3:1 — reserve aux non-textes */
 
-  --color-accent: #c4482e;         /*  4.67:1 sur --color-bg  AA  */
-  --color-accent-hover: #a83a22;
-  --color-accent-contrast: #ffffff;/*  4.87:1 sur --color-accent AA */
-  --color-accent-wash: rgb(196 72 46 / 0.08);
+  /* Bleu Majorelle : seul accent de la page */
+  --color-accent: #3a44d1;         /*  6.5:1 sur --color-bg  AA  */
+  --color-accent-hover: #2b34b3;
+  --color-accent-contrast: #ffffff;/*  7.2:1 sur --color-accent AA */
+  --color-accent-wash: rgb(58 68 209 / 0.08);
 
-  --color-success: #3f6b4a;
+  /* Jaune citron : reserve a l'etat "en cours", jamais a du texte */
+  --color-signal: #f2c230;
+
+  --color-success: #23704a;
   --color-warning: #8a6516;
-  --color-danger: #a03328;
+  --color-danger: #b42c2c;
 
-  --color-selection: rgb(196 72 46 / 0.16);
-  --color-grain: #1a1a17;
-  --grain-opacity: 0.025;
+  --color-selection: rgb(58 68 209 / 0.18);
 
   /* --- Typographie ------------------------------------------------------ */
-  --font-display: 'Newsreader', ui-serif, Georgia, Cambria, 'Times New Roman', serif;
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  --font-display: 'Archivo', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Archivo', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Echelle modulaire — tierce majeure (1.250), base 16px.
+  /* Largeur variable d'Archivo : la voix des titres */
+  --wdth-display: 108;
+  --wdth-hero: 112;
+  --wdth-body: 100;
+
+  /* Echelle modulaire — quarte augmentee adoucie (1.25), base 16px.
      Les grandes tailles sont fluides entre 360px et 1440px. */
-  --fs-2xs: 0.64rem;    /* 10.24 */
+  --fs-2xs: 0.6875rem;  /* 11    */
   --fs-xs: 0.8rem;      /* 12.8  */
   --fs-sm: 0.9rem;      /* 14.4  */
   --fs-base: 1rem;      /* 16    */
-  --fs-md: 1.25rem;     /* 20    */
-  --fs-lg: clamp(1.375rem, 1.24rem + 0.6vw, 1.5625rem);  /* 22 -> 25    */
-  --fs-xl: clamp(1.625rem, 1.4rem + 1vw, 1.953rem);      /* 26 -> 31.25 */
-  --fs-2xl: clamp(1.953rem, 1.6rem + 1.6vw, 2.441rem);   /* 31 -> 39    */
-  --fs-3xl: clamp(2.25rem, 1.75rem + 2.2vw, 3.05rem);    /* 36 -> 48.8  */
-  --fs-4xl: clamp(2.75rem, 1.9rem + 3.8vw, 3.815rem);    /* 44 -> 61    */
-  --fs-5xl: clamp(3.25rem, 2rem + 5.6vw, 4.77rem);       /* 52 -> 76.3  */
+  --fs-md: 1.125rem;    /* 18    */
+  --fs-lg: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);     /* 20 -> 24 */
+  --fs-xl: clamp(1.5rem, 1.3rem + 0.9vw, 1.95rem);       /* 24 -> 31 */
+  --fs-2xl: clamp(1.85rem, 1.5rem + 1.6vw, 2.6rem);      /* 30 -> 42 */
+  --fs-3xl: clamp(2.2rem, 1.7rem + 2.4vw, 3.4rem);       /* 35 -> 54 */
+  --fs-4xl: clamp(2.6rem, 1.8rem + 3.6vw, 4.4rem);       /* 42 -> 70 */
+  --fs-5xl: clamp(2.75rem, 1.6rem + 5.2vw, 6rem);        /* 44 -> 96 */
 
-  --lh-tight: 1.08;
-  --lh-snug: 1.22;
+  --lh-tight: 0.98;
+  --lh-snug: 1.18;
   --lh-normal: 1.5;
-  --lh-relaxed: 1.65;
+  --lh-relaxed: 1.62;
 
-  --tracking-display: -0.025em;  /* > 40px */
-  --tracking-title: -0.015em;    /* 24-40px */
+  --tracking-display: -0.035em;
+  --tracking-title: -0.02em;
   --tracking-normal: 0em;
-  --tracking-label: 0.08em;      /* capitales en mono */
+  --tracking-label: 0.06em;
 
-  --measure: 68ch;               /* longueur de ligne maximale */
+  --measure: 64ch;
 
   /* --- Espacement — echelle 4px ---------------------------------------- */
   --space-1: 0.25rem;
@@ -75,24 +83,24 @@
   --space-10: 8rem;
   --space-11: 12rem;
 
-  /* Rythme vertical des sections — volontairement differencie */
-  --section-y: clamp(4rem, 3rem + 5vw, 7.5rem);
+  --section-y: clamp(4.5rem, 3rem + 5vw, 8rem);
   --section-y-lg: clamp(5.5rem, 4rem + 7vw, 10rem);
 
   /* --- Mise en page ----------------------------------------------------- */
-  --container: 72rem;      /* 1152px — conteneur principal */
-  --container-text: 42rem; /* 672px  — colonnes de lecture */
-  --gutter: clamp(1.25rem, 0.9rem + 1.6vw, 2.5rem);
+  --container: 80rem;      /* coquille : ligne + contenu */
+  --container-text: 42rem;
+  --gutter: clamp(1rem, 0.6rem + 1.8vw, 2.5rem);
 
-  /* --- Rayons — quasi nuls (parti pris editorial) ----------------------- */
-  --radius-xs: 2px;
-  --radius-sm: 3px;
-  --radius-md: 4px;
+  /* --- Rayons ----------------------------------------------------------- */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
   --radius-full: 999px;
 
   /* --- Ombres — reservees aux couches superposees ----------------------- */
   --shadow-none: none;
-  --shadow-overlay: 0 1px 2px rgb(26 26 23 / 0.06), 0 24px 60px -16px rgb(26 26 23 / 0.22);
+  --shadow-card: 0 1px 2px rgb(18 20 28 / 0.04), 0 8px 24px -12px rgb(18 20 28 / 0.12);
+  --shadow-overlay: 0 1px 2px rgb(18 20 28 / 0.06), 0 30px 70px -20px rgb(18 20 28 / 0.35);
 
   /* --- Mouvement -------------------------------------------------------- */
   --dur-fast: 160ms;
@@ -102,47 +110,42 @@
   --ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* --- Divers ----------------------------------------------------------- */
-  /* Traitement des planches photographiques */
   --plate-filter: none;
-
-  /* Hauteur unique des commandes (boutons, bascules) : cible tactile 44px.
-     A ne jamais exprimer avec les utilitaires de taille numeriques : leur
-     echelle Tailwind habituelle ne correspond pas a celle de --space. */
-  --control-size: 2.75rem;
-
+  --control-size: 2.75rem;  /* cible tactile 44px */
+  --node: 9px;              /* diametre d'une station de la ligne */
   --focus-ring-width: 2px;
   --focus-ring-offset: 3px;
   --header-h: 4rem;
 }
 
-/* --- Couleur — mode sombre (encre) ------------------------------------- */
+/* --- Couleur — mode sombre (nuit) --------------------------------------- */
 .dark {
-  --color-bg: #12110f;
-  --color-surface: #1a1917;
-  --color-surface-raised: #22201d;
-  --color-border: #2a2825;
-  --color-border-strong: #3d3a35;
+  --color-bg: #0e1018;
+  --color-surface: #161925;
+  --color-surface-raised: #1d2130;
+  --color-border: #262a3a;
+  --color-border-strong: #3a3f55;
 
-  --color-text: #f2f0ea;           /* 16.56:1 AAA */
-  --color-text-secondary: #a09b92; /*  6.83:1 AA  */
-  --color-text-tertiary: #726d65;
+  --color-text: #eceef5;           /* 16.4:1 AAA */
+  --color-text-secondary: #9ba0b3; /*  7.3:1 AA  */
+  --color-text-tertiary: #646a80;
 
-  --color-accent: #e4633f;         /*  5.53:1 AA  */
-  --color-accent-hover: #f07a58;
-  --color-accent-contrast: #12110f;/*  5.53:1 AA  */
-  --color-accent-wash: rgb(228 99 63 / 0.12);
+  --color-accent: #8f97ff;         /*  7.3:1 AA  */
+  --color-accent-hover: #aab0ff;
+  --color-accent-contrast: #0e1018;/*  7.3:1 AA  */
+  --color-accent-wash: rgb(143 151 255 / 0.12);
 
-  --color-success: #6baf7c;
+  --color-signal: #f2c230;
+
+  --color-success: #5cc48c;
   --color-warning: #d4a03c;
-  --color-danger: #e0705f;
+  --color-danger: #f07a7a;
 
-  --color-selection: rgb(228 99 63 / 0.24);
-  --color-grain: #f2f0ea;
-  --grain-opacity: 0.02;
+  --color-selection: rgb(143 151 255 / 0.28);
 
-  --shadow-overlay: 0 1px 2px rgb(0 0 0 / 0.4), 0 24px 60px -16px rgb(0 0 0 / 0.6);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -12px rgb(0 0 0 / 0.5);
+  --shadow-overlay: 0 1px 2px rgb(0 0 0 / 0.4), 0 30px 70px -20px rgb(0 0 0 / 0.7);
 
-  /* Sur fond d'encre, la planche est legerement rabattue pour ne pas
-     concurrencer le titre */
-  --plate-filter: brightness(0.92) saturate(0.96);
+  /* Captures d'ecran claires : legerement rabattues sur fond de nuit */
+  --plate-filter: brightness(0.9);
 }

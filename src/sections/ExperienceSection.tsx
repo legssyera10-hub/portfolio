@@ -1,32 +1,27 @@
 import { useTranslation } from 'react-i18next'
+import { ArrowUpRight } from 'lucide-react'
 import { experiences } from '../data/experience'
 import Reveal from '../components/animations/Reveal'
 import SectionHeader from '../components/ui/SectionHeader'
+import CoverBackground, { COVER_CARD_CLASS } from '../components/ui/CoverBackground'
 import { STAGGER } from '../lib/motion'
-import { Lang, pickLocalized, resolveLang } from '../utils/locale'
+import { formatPeriod, Lang, periodBounds, pickLocalized, resolveLang } from '../utils/locale'
 
 export default function ExperienceSection() {
   const { t, i18n } = useTranslation()
   const lang = resolveLang(i18n.language)
 
   return (
-    <section id="experience" className="above-grain border-b border-border py-section-y">
-      <div className="container-page">
-        <SectionHeader
-          index={4}
-          eyebrow={t('nav.experience')}
-          title={t('experience.title')}
-          subtitle={t('experience.subtitle')}
-        />
+    <section id="experience" className="station">
+      <SectionHeader title={t('experience.title')} />
 
-        {/* Un seul rendu par experience : l'ancienne timeline dupliquait
-            chaque entree dans le DOM (variante desktop + variante mobile) */}
-        <ol>
-          {experiences.map((exp, i) => (
-            <Entry key={`${exp.company}-${i}`} exp={exp} lang={lang} />
-          ))}
-        </ol>
-      </div>
+      <ol className="grid gap-5">
+        {experiences.map((exp, i) => (
+          <Reveal key={`${exp.company}-${i}`} as="li">
+            <Entry exp={exp} lang={lang} />
+          </Reveal>
+        ))}
+      </ol>
     </section>
   )
 }
@@ -36,88 +31,87 @@ function Entry({ exp, lang }: { exp: (typeof experiences)[number]; lang: Lang })
   const role = pickLocalized(exp.role, lang)
   const summary = exp.summary ? pickLocalized(exp.summary, lang) : null
   const location = exp.location ? pickLocalized(exp.location, lang) : null
+  const { ongoing } = periodBounds(exp.period, lang)
 
   return (
-    <li className="grid gap-4 border-t border-border py-7 md:grid-cols-12 md:gap-6">
-      {/* Colonne de reperes */}
-      <Reveal className="md:col-span-3">
-        <p className="label-mono text-accent">{exp.period}</p>
-        {location && <p className="label-mono mt-2">{location}</p>}
-        {exp.logo && (
-          <img
-            src={exp.logo}
-            alt=""
-            width={96}
-            height={96}
-            loading="lazy"
-            decoding="async"
-            className="mt-4 h-7 w-auto max-w-[7rem] object-contain opacity-80"
-          />
-        )}
-      </Reveal>
+    <article
+      className={`panel grid gap-5 p-5 md:grid-cols-12 md:gap-6 md:p-6 ${
+        exp.cover ? COVER_CARD_CLASS : ''
+      }`}
+    >
+      {exp.cover && <CoverBackground cover={exp.cover} />}
+
+      {/* Colonne de reperes : quand et ou. En tete sur mobile, a droite
+          sur grand ecran pour laisser le texte ouvrir la lecture */}
+      <div className="md:order-last md:col-span-3 md:text-right">
+        <p className="flex items-center gap-2 font-mono text-xs text-text md:justify-end">
+          {ongoing && <span aria-hidden="true" className="node node-live" />}
+          {formatPeriod(exp.period, lang)}
+          {ongoing && <span className="sr-only">({t('experience.current')})</span>}
+        </p>
+        {location && <p className="mt-1 text-sm text-text-secondary">{location}</p>}
+      </div>
 
       <div className="md:col-span-9">
-        <Reveal variant="mask">
-          <h3 className="font-display text-xl tracking-title">{role}</h3>
-        </Reveal>
+        <h3 className="title text-lg">{role}</h3>
+        <p className="mt-1 text-text-secondary">
+          {exp.url ? (
+            <a
+              href={exp.url}
+              target="_blank"
+              rel="noreferrer"
+              className="link-underline inline-flex items-center gap-1 text-text-secondary"
+            >
+              {exp.company}
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          ) : (
+            exp.company
+          )}
+        </p>
 
-        <Reveal delay={STAGGER}>
-          <p className="mt-1 text-text-secondary">{exp.company}</p>
-        </Reveal>
+        {summary && <p className="mt-4 max-w-measure">{summary}</p>}
 
-        {summary && (
-          <Reveal delay={STAGGER * 2}>
-            <p className="mt-4 max-w-measure text-text">{summary}</p>
-          </Reveal>
-        )}
-
-        {exp.responsibilities && (
-          <Reveal delay={STAGGER * 3}>
-            <div className="mt-5">
+        <div className="mt-5 grid gap-5 lg:grid-cols-2 lg:gap-6">
+          {exp.responsibilities && (
+            <Reveal delay={STAGGER}>
               <h4 className="label-mono">{t('experience.responsibilities')}</h4>
-              <ul className="mt-3 max-w-measure">
+              <ul className="mt-3 grid gap-2">
                 {exp.responsibilities.map((r, i) => (
-                  <li key={i} className="flex gap-3 py-1 text-text-secondary">
-                    <span aria-hidden="true" className="mt-3 h-px w-3 shrink-0 bg-border-strong" />
+                  <li key={i} className="flex gap-3 text-sm text-text-secondary">
+                    <span aria-hidden="true" className="mt-[0.6em] h-px w-3 shrink-0 bg-border-strong" />
                     <span>{pickLocalized(r, lang)}</span>
                   </li>
                 ))}
               </ul>
-            </div>
-          </Reveal>
-        )}
+            </Reveal>
+          )}
 
-        {exp.achievements && (
-          <Reveal delay={STAGGER * 4}>
-            <div className="mt-5">
+          {exp.achievements && (
+            <Reveal delay={STAGGER * 2}>
               <h4 className="label-mono">{t('experience.achievements')}</h4>
-              <ul className="mt-3 max-w-measure">
+              <ul className="mt-3 grid gap-2">
                 {exp.achievements.map((a, i) => (
-                  <li key={i} className="flex gap-3 py-1 text-text">
-                    <span aria-hidden="true" className="mt-3 h-px w-3 shrink-0 bg-accent" />
+                  <li key={i} className="flex gap-3 text-sm text-text">
+                    <span aria-hidden="true" className="mt-[0.6em] h-[2px] w-3 shrink-0 rounded-full bg-accent" />
                     <span>{pickLocalized(a, lang)}</span>
                   </li>
                 ))}
               </ul>
-            </div>
-          </Reveal>
-        )}
+            </Reveal>
+          )}
+        </div>
 
         {exp.tech && (
-          <Reveal delay={STAGGER * 5}>
-            <div className="mt-5">
-              <h4 className="label-mono">{t('experience.technologies')}</h4>
-              <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1">
-                {exp.tech.map((tech) => (
-                  <li key={tech} className="label-mono normal-case tracking-normal">
-                    {tech}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
+          <ul aria-label={t('experience.technologies')} className="mt-5 flex flex-wrap gap-2">
+            {exp.tech.map((tech) => (
+              <li key={tech} className="tag bg-bg text-xs">
+                {tech}
+              </li>
+            ))}
+          </ul>
         )}
       </div>
-    </li>
+    </article>
   )
 }

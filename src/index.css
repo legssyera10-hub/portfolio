@@ -25,23 +25,13 @@
     color: var(--color-text);
     font-family: var(--font-sans);
     font-size: var(--fs-base);
+    font-variation-settings: 'wdth' var(--wdth-body);
     line-height: var(--lh-relaxed);
     font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     overflow-x: hidden;
-  }
-
-  /* Grain papier — une seule couche, non interactive, sur toute la page */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    opacity: var(--grain-opacity);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   ::selection {
@@ -54,7 +44,7 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 650;
     color: var(--color-text);
     text-wrap: balance;
   }
@@ -80,7 +70,6 @@
     border-radius: var(--radius-xs);
   }
 
-  /* Ne jamais afficher l'anneau sur un clic souris */
   :focus:not(:focus-visible) {
     outline: none;
   }
@@ -118,13 +107,42 @@
     padding-inline: var(--gutter);
   }
 
-  /* Filet pleine largeur — separateur editorial */
-  .rule {
-    border: 0;
+  /* Chaque station de la ligne : rythme vertical commun, filet de depart */
+  .station {
+    padding-block: var(--section-y);
     border-top: 1px solid var(--color-border);
   }
 
-  /* --- Libelle en capitales mono (numeros de section, metadonnees) ------- */
+  /* --- Titres : Archivo elargi, la voix de la page ---------------------- */
+  .display {
+    font-family: var(--font-display);
+    font-variation-settings: 'wdth' var(--wdth-display);
+    font-weight: 650;
+    letter-spacing: var(--tracking-display);
+    line-height: var(--lh-tight);
+  }
+
+  .title {
+    font-family: var(--font-display);
+    font-variation-settings: 'wdth' 108;
+    font-weight: 650;
+    letter-spacing: var(--tracking-title);
+    line-height: var(--lh-snug);
+  }
+
+  /* --- Nom du hero : sa taille suit la colonne, jamais le viewport ------
+     "Mohammed" mesure ~6.6em en Archivo elargi : 13cqi le fait tenir
+     sur une ligne quelle que soit la largeur de la colonne. */
+  .hero-column {
+    container-type: inline-size;
+  }
+
+  .hero-name {
+    font-size: clamp(2.5rem, 13cqi, 4.75rem);
+    line-height: 1;
+  }
+
+  /* --- Libelle mono (metadonnees, comptes, periodes) --------------------- */
   .label-mono {
     font-family: var(--font-mono);
     font-size: var(--fs-xs);
@@ -132,6 +150,53 @@
     letter-spacing: var(--tracking-label);
     text-transform: uppercase;
     color: var(--color-text-secondary);
+  }
+
+  /* --- Station : le noeud de la ligne, reutilise partout ---------------- */
+  .node {
+    display: inline-block;
+    flex-shrink: 0;
+    width: var(--node);
+    height: var(--node);
+    border-radius: var(--radius-full);
+    border: 2px solid var(--color-border-strong);
+    background-color: var(--color-bg);
+    transition:
+      background-color var(--dur-base) var(--ease-out),
+      border-color var(--dur-base) var(--ease-out),
+      box-shadow var(--dur-base) var(--ease-out);
+  }
+
+  .node-done {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent);
+  }
+
+  .node-active {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent);
+    box-shadow: 0 0 0 3px var(--color-accent-wash);
+  }
+
+  /* Etat "en cours" : le seul usage du jaune citron */
+  .node-live {
+    border-color: var(--color-signal);
+    background-color: var(--color-signal);
+    box-shadow: 0 0 0 3px rgb(242 194 48 / 0.22);
+  }
+
+  /* --- Etiquette (technologie, competence) ------------------------------ */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.75rem;
+    padding: 0.125rem var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-size: var(--fs-sm);
+    line-height: 1.3;
   }
 
   /* --- Lien : le souligne se dessine de gauche a droite ------------------ */
@@ -177,9 +242,10 @@
     border-radius: var(--radius-sm);
     font-family: var(--font-sans);
     font-size: var(--fs-sm);
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1;
     text-decoration: none;
+    white-space: nowrap;
     cursor: pointer;
     transition:
       background-color var(--dur-fast) var(--ease-out),
@@ -209,7 +275,7 @@
   }
 
   .btn-secondary {
-    background-color: transparent;
+    background-color: var(--color-surface);
     border-color: var(--color-border-strong);
     color: var(--color-text);
   }
@@ -228,10 +294,10 @@
     height: var(--control-size);
     min-width: var(--control-size);
     padding-inline: var(--space-3);
-    border: 1px solid var(--color-border-strong);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
     color: var(--color-text);
-    background-color: transparent;
+    background-color: var(--color-surface);
     cursor: pointer;
     transition:
       border-color var(--dur-fast) var(--ease-out),
@@ -243,9 +309,69 @@
     color: var(--color-accent);
   }
 
-  /* --- Planche photographique : un tirage monte sur la page ------------- */
-  .plate {
+  /* --- Panneau : surface blanche posee sur la porcelaine ---------------- */
+  .panel {
+    background-color: var(--color-surface);
     border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  /* --- Voile d'une carte a photo de fond -------------------------------
+     Mobile : le texte couvre toute l'image, voile quasi uniforme.
+     Desktop : plus dense a gauche, ou se trouve le texte, il laisse
+     respirer le sujet de la photo a droite tout en gardant lisibles les
+     reperes (dates, lieu) poses de ce cote. */
+  .cover-scrim {
+    background: linear-gradient(
+      180deg,
+      rgb(14 16 24 / 0.86) 0%,
+      rgb(14 16 24 / 0.8) 45%,
+      rgb(14 16 24 / 0.9) 100%
+    );
+  }
+
+  @media (min-width: 768px) {
+    .cover-scrim {
+      background: linear-gradient(
+        90deg,
+        rgb(14 16 24 / 0.94) 0%,
+        rgb(14 16 24 / 0.86) 50%,
+        rgb(14 16 24 / 0.74) 100%
+      );
+    }
+  }
+
+  /* Variante pour une photo deja assombrie a la source : le voile complet
+     la rendrait presque noire. */
+  .cover-scrim-soft {
+    background: linear-gradient(
+      180deg,
+      rgb(14 16 24 / 0.6) 0%,
+      rgb(14 16 24 / 0.55) 45%,
+      rgb(14 16 24 / 0.75) 100%
+    );
+  }
+
+  @media (min-width: 768px) {
+    .cover-scrim-soft {
+      background: linear-gradient(
+        90deg,
+        rgb(14 16 24 / 0.7) 0%,
+        rgb(14 16 24 / 0.5) 55%,
+        rgb(14 16 24 / 0.55) 100%
+      );
+    }
+  }
+
+  /* --- Cadre d'une capture ou d'une photo ------------------------------- */
+  .plate {
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-raised);
+  }
+
+  .plate img {
     filter: var(--plate-filter);
   }
 
@@ -257,7 +383,7 @@
     padding: var(--space-3) var(--space-4);
     border: 1px solid var(--color-border-strong);
     border-radius: var(--radius-sm);
-    background-color: var(--color-surface);
+    background-color: var(--color-bg);
     color: var(--color-text);
     font-family: var(--font-sans);
     font-size: var(--fs-base);
@@ -275,6 +401,10 @@
     border-color: var(--color-text-tertiary);
   }
 
+  .field:focus-visible {
+    background-color: var(--color-surface);
+  }
+
   .field[aria-invalid='true'] {
     border-color: var(--color-danger);
   }
@@ -290,18 +420,9 @@
     font-size: var(--fs-sm) !important;
   }
 
-  /* --- Colonne de lecture ------------------------------------------------ */
   .prose-measure {
     max-width: var(--measure);
     color: var(--color-text-secondary);
-  }
-
-  /* --- Transitoire : conserve pendant la migration section par section.
-     Sera retire quand la derniere section sera refondue. ------------------ */
-  .card {
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-sm);
   }
 }
 
@@ -309,13 +430,11 @@
    UTILITAIRES
    ========================================================================== */
 @layer utilities {
-  /* Le contenu doit passer au-dessus du grain */
-  .above-grain {
-    position: relative;
-    z-index: 1;
-  }
-
   .text-balance {
     text-wrap: balance;
+  }
+
+  .wdth-hero {
+    font-variation-settings: 'wdth' var(--wdth-hero);
   }
 }

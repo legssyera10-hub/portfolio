@@ -29,6 +29,7 @@ export default {
         contrast: 'var(--color-accent-contrast)',
         wash: 'var(--color-accent-wash)',
       },
+      signal: 'var(--color-signal)',
       success: 'var(--color-success)',
       warning: 'var(--color-warning)',
       danger: 'var(--color-danger)',
@@ -79,6 +80,7 @@ export default {
     },
     boxShadow: {
       none: 'var(--shadow-none)',
+      card: 'var(--shadow-card)',
       overlay: 'var(--shadow-overlay)',
     },
     letterSpacing: {

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="160" viewBox="830 0 340 160">
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#07080c"/>
+      <stop offset="0.55" stop-color="#08090f"/>
+      <stop offset="1" stop-color="#070b17"/>
+    </linearGradient>
+    <radialGradient id="glowR" cx="1390" cy="70" r="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1f6bff" stop-opacity="0.10"/>
+      <stop offset="0.5" stop-color="#1f6bff" stop-opacity="0.025"/>
+      <stop offset="1" stop-color="#1f6bff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowL" cx="60" cy="160" r="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#00a3ff" stop-opacity="0.03"/>
+      <stop offset="1" stop-color="#00a3ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ecg" x1="0" y1="0" x2="1512" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2b8cff" stop-opacity="0"/>
+      <stop offset="0.35" stop-color="#2b8cff" stop-opacity="0.10"/>
+      <stop offset="0.8" stop-color="#3aa0ff" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#3aa0ff" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="logo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e5bff"/>
+      <stop offset="1" stop-color="#19b5ff"/>
+    </linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity="0.02"/>
+    </pattern>
+    <linearGradient id="dotMask" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.6" stop-color="#fff" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="m"><rect width="1512" height="160" fill="url(#dotMask)"/></mask>
+    <filter id="blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2"/></filter>
+  </defs>
+
+  <rect width="1512" height="160" fill="url(#base)"/>
+  <rect width="1512" height="160" fill="url(#dots)" mask="url(#m)"/>
+  <rect width="1512" height="160" fill="url(#glowR)"/>
+  <rect width="1512" height="160" fill="url(#glowL)"/>
+
+  <!-- tracé ECG (lueur + trait) -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path id="pulse" d="M0 142 H980 l14 0 l8 -6 l8 6 h16 l9 -24 l11 36 l9 -18 l8 6 h40 l10 -5 l10 5 H1512"
+          stroke="url(#ecg)" stroke-width="5" opacity="0.35" filter="url(#blur)"/>
+    <path d="M0 142 H980 l14 0 l8 -6 l8 6 h16 l9 -24 l11 36 l9 -18 l8 6 h40 l10 -5 l10 5 H1512"
+          stroke="url(#ecg)" stroke-width="1.6"/>
+  </g>
+
+  <!-- liseré haut subtil -->
+  <rect width="1512" height="1" fill="#ffffff" fill-opacity="0.03"/>
+
+  
+</svg>

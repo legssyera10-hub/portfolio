@@ -5,7 +5,6 @@ import ProjectsSection from '../sections/ProjectsSection'
 import ExperienceSection from '../sections/ExperienceSection'
 import EducationSection from '../sections/EducationSection'
 import ContactSection from '../sections/ContactSection'
-import CallToAction from '../components/ui/CallToAction'
 
 export default function Home() {
   return (
@@ -17,7 +16,6 @@ export default function Home() {
       <ExperienceSection />
       <EducationSection />
       <ContactSection />
-      <CallToAction />
     </>
   )
 }

@@ -6,13 +6,69 @@ export type Project = {
   tech: string[]
   category: 'ai' | 'web' | 'data'
   image?: string
+  /** `contain` pour un schema : affiche en entier sur fond blanc, jamais recadre. */
+  imageFit?: 'cover' | 'contain'
   github?: string
   demo?: string
   longDescription?: Localized<string>
   screenshots?: string[]
+  /** Resultat mesure, affiche sur la fiche. Uniquement des chiffres reels. */
+  metric?: { value: string | Localized<string>; label: Localized<string> }
+  /** Etapes du traitement, dessinees en couverture quand il n'y a pas de capture. */
+  pipeline?: string[]
 }
 
 export const projects: Project[] = [
+  {
+    title: {
+      fr: 'Assistant RAG — Recherche juridique fiable, bilingue FR / AR',
+      en: 'RAG assistant — Reliable bilingual legal search, FR / AR',
+    },
+    category: 'ai',
+    tech: [
+      'Python',
+      'Sentence-Transformers',
+      'Transformers (NLI)',
+      'PostgreSQL/pgvector',
+      'scikit-learn',
+      'API Gemini',
+      'FastAPI',
+      'MLflow',
+      'Docker',
+      'GitHub Actions',
+    ],
+    description: {
+      fr: "Assistant qui répond à des questions juridiques en français et en arabe en citant ses sources, affiche une confiance calibrée et s'abstient quand il ne sait pas.",
+      en: 'Assistant answering legal questions in French and Arabic with cited sources, a calibrated confidence score, and abstention when it does not know.',
+    },
+    image: '/projects/architecture_RAG.png',
+    imageFit: 'contain',
+    screenshots: ['/projects/rag-interface.jpg'],
+    pipeline: ['BM25 + e5', 'Fusion RRF', 'Reranking', 'Confiance calibrée', 'Gemini + NLI'],
+    longDescription: {
+      fr: "Corpus réel bilingue : droit belge (BSARD, français) et statut personnel égyptien (EgyLaw, arabe). Recherche hybride BM25 + embeddings e5 multilingues fusionnés par RRF, puis reranking par cross-encoder. Un décideur logistique calibré (ECE 0,118 → 0,043) décide avant tout appel au LLM s'il faut répondre ou s'abstenir, avec un risque acceptable fixé par langue. Gemini rédige la réponse citée, puis un modèle NLI vérifie que chaque affirmation est bien soutenue par sa source (score de fidélité affiché). Évaluation reproductible suivie dans MLflow, API FastAPI, interface web bilingue, 130 tests et CI GitHub Actions.",
+      en: 'Real bilingual corpus: Belgian law (BSARD, French) and Egyptian personal status law (EgyLaw, Arabic). Hybrid retrieval with BM25 + multilingual e5 embeddings fused by RRF, then cross-encoder reranking. A calibrated logistic decider (ECE 0.118 → 0.043) decides before any LLM call whether to answer or abstain, with an acceptable risk set per language. Gemini writes the cited answer, then an NLI model checks that each claim is supported by its source (faithfulness score shown). Reproducible evaluation tracked in MLflow, FastAPI backend, bilingual web interface, 130 tests and GitHub Actions CI.',
+    },
+  },
+  {
+    title: {
+      fr: "Pipeline data & ML sur le marché de l'emploi tech marocain",
+      en: 'Data & ML pipeline on the Moroccan tech job market',
+    },
+    category: 'data',
+    tech: ['Python', 'PySpark', 'Airflow', 'Great Expectations', 'Parquet', 'PostgreSQL', 'Docker'],
+    description: {
+      fr: "Pipeline en architecture médaillon (Bronze/Silver/Gold) : ingestion quotidienne d'offres d'emploi tech, stockage objet compatible S3 et transformation PySpark.",
+      en: 'Medallion architecture pipeline (Bronze/Silver/Gold): daily ingestion of tech job postings, S3-compatible object storage and PySpark transformations.',
+    },
+    image: '/projects/architecture%20pipeline.svg',
+    imageFit: 'contain',
+    longDescription: {
+      fr: "Nettoyage et normalisation à l'échelle : déduplication sur fenêtre glissante, extraction automatique des technologies mentionnées, parsing des niveaux d'expérience et des fourchettes salariales. Orchestration Airflow : DAGs quotidiens idempotents avec reprise sur erreur, et tests de qualité de données (Great Expectations) avec mise en quarantaine des enregistrements non conformes.",
+      en: 'Cleaning and normalization at scale: sliding-window deduplication, automatic extraction of mentioned technologies, parsing of experience levels and salary ranges. Airflow orchestration: idempotent daily DAGs with retry on failure, and data quality tests (Great Expectations) that quarantine non-compliant records.',
+    },
+    github: 'https://github.com/legssyera10-hub/Pipeline-jobmarket-ma',
+  },
   {
     title: { fr: 'OCR Uploader - Azure Vision Read', en: 'OCR Uploader - Azure Vision Read' },
     category: 'ai',
@@ -29,10 +85,9 @@ export const projects: Project[] = [
       fr: 'Front drag & drop pour uploader une image, stockage Blob avec SAS 60 min et appel OCR Azure Vision Read v3.2. Retour JSON avec texte extrait.',
       en: 'Drag & drop front to upload an image, Blob storage with 60-min SAS, then OCR via Azure Vision Read v3.2. Returns JSON with extracted text.',
     },
-    image: '/projects/ocr-uploader.jpg',
-    screenshots: ['/projects/ocr-uploader2.jpg', '/projects/ocr-uploader3.jpg'],
-
-
+    image: '/projects/ocr-uploader3.jpg',
+    imageFit: 'contain',
+    screenshots: ['/projects/ocr-uploader2.jpg'],
     longDescription: {
       fr: "Flux complet : upload multipart vers Blob (création du container si besoin), SAS en lecture, appel Vision Read + polling jusqu'à succeeded et agrégation des lignes. Instrumentation OpenTelemetry vers Azure Monitor (FastAPI, requests).",
       en: 'End-to-end: multipart upload to Blob (creates container if missing), read SAS, Vision Read call + polling until succeeded and line aggregation. OpenTelemetry instrumentation to Azure Monitor (FastAPI, requests).',
@@ -41,54 +96,24 @@ export const projects: Project[] = [
     demo: 'https://projectocrlegssyer.vercel.app/',
   },
   {
-    title: { fr: 'Plateforme de gestion des informations patients et suivi médical', en: 'Patient information management and medical follow-up platform' },
-    category: 'web',
-    tech: ['FastAPI', 'MongoDB', 'React', 'Tailwind'],
-    description: {
-      fr: "Application web pour gérer patients, consultations et rendez-vous, avec perspectives d'assistance intelligente. Compétences : Full Stack, DB, UI, intégration de fonctionnalités IA.",
-      en: 'Web app to manage patients, consultations, and appointments with future intelligent assistance. Skills: full stack, databases, UI, and AI feature integration.',
-    },
-    image: '/projects/medicalapp-1.jpg',
-    longDescription: {
-      fr: 'Portail médical: gestion des patients, consultations, rendez-vous, API FastAPI, MongoDB et frontend React/Tailwind.',
-      en: 'Medical portal: patient, consultation, and appointment management with FastAPI, MongoDB, and React/Tailwind frontend.',
-    },
-    screenshots: ['/projects/medicalapp2.jpg'],
-    github: 'https://github.com/legssyera10-hub/Gestion-des-patients-et-suivi-m-dical.git',
-  },
-  {
     title: {
       fr: 'Représentation conjointe texte-graphes pour la recommandation',
       en: 'Joint text-graph representations for recommendation',
     },
     category: 'data',
-    tech: ['Python', 'Word2Vec', 'Graph Neural Networks (GCN)', 'PyTorch', 'scikit-learn'],
+    tech: ['Python', 'PyTorch', 'Word2Vec (SGNS)', 'GCN', 'scikit-learn', 'Pandas', 'NumPy'],
     description: {
-      fr: "Système de recommandation hybride MovieLens combinant embeddings texte et structure de graphe pour améliorer la qualité des recommandations.",
-      en: 'Hybrid MovieLens recommender that combines text embeddings and graph structure to improve recommendation quality.',
+      fr: 'Recommandation de films MovieLens : le texte (Word2Vec) et le graphe des films (GCN) sont projetés dans un espace commun, puis comparés seuls et fusionnés.',
+      en: 'MovieLens movie recommendation: text (Word2Vec) and the movie graph (GCN) are projected into a shared space, then compared alone and fused.',
     },
-    image: '/projects/recommandation.webp',
+    image: '/projects/architecture_RnD.png',
+    imageFit: 'contain',
+    pipeline: ['Word2Vec', 'GCN', 'Fusion MLP', 'Recall@10'],
     longDescription: {
-      fr: "Pipeline complet : texte des films (titre + genres) encodé via Word2Vec (dim 16, fenêtre 3, 1 epoch), graphe item-item construit par similarité de genres (top-k voisins) puis GCN 2 couches pour embeddings 16d. Les représentations texte + graphe sont concaténées puis projetées via MLP, entraînées en prédiction d'arêtes (80/10/10). Évaluation Precision@10, Recall@10, F1@10 : le graphe seul est meilleur et la fusion dépasse le texte seul.",
-      en: 'End-to-end pipeline: movie text (title + genres) encoded with Word2Vec (dim 16, window 3, 1 epoch), item-item graph built by genre similarity (top-k neighbors) then 2-layer GCN for 16d embeddings. Text + graph representations are concatenated and projected via MLP, trained with edge prediction (80/10/10). Precision@10/Recall@10/F1@10 show graph-only is best and fusion beats text-only.',
+      fr: "Projet R&D sur 5 000 films MovieLens. Le texte (titre + genres) est encodé par un Word2Vec skip-gram à échantillonnage négatif codé en PyTorch (dimension 16). Un graphe item-item est construit par similarité cosinus des genres (3 plus proches voisins, 13 893 arêtes, split 80/10/10) et encodé par un GCN 2 couches, lui aussi codé à la main (adjacence normalisée, matrices creuses). Un MLP fusionne les deux représentations ; GCN et fusion sont appris en prédiction de liens. Évaluation Precision/Recall/F1@10 sur 1 390 arêtes de test : Recall@10 de 0,063 (texte), 0,081 (fusion) et 0,192 (graphe). La fusion dépasse le texte seul, et l'analyse montre que le graphe domine car la vérité terrain vient elle aussi des genres.",
+      en: 'R&D project on 5,000 MovieLens movies. Text (title + genres) is encoded with a skip-gram negative-sampling Word2Vec written in PyTorch (dimension 16). An item-item graph is built from genre cosine similarity (3 nearest neighbors, 13,893 edges, 80/10/10 split) and encoded with a hand-written 2-layer GCN (normalized adjacency, sparse matrices). An MLP fuses both representations; GCN and fusion are trained with link prediction. Precision/Recall/F1@10 on 1,390 test edges: Recall@10 of 0.063 (text), 0.081 (fused) and 0.192 (graph). Fusion beats text alone, and the analysis shows the graph dominates because the ground truth also comes from genres.',
     },
-    github: 'https://github.com/legssyera10-hub/livrablesR-D',
-  },
-  {
-    title: { fr: 'Chatbot IA pour la recommandation de médicaments', en: 'AI chatbot for medicine recommendation' },
-    category: 'ai',
-    tech: ['Python', 'MongoDB'],
-    description: {
-      fr: "Développement d'un chatbot intelligent aidant à choisir des médicaments adaptés selon des critères spécifiques. Compétences : NLP, conception/gestion de base de données, backend Python.",
-      en: 'Developed an intelligent chatbot to suggest appropriate medicines based on specific criteria. Skills: NLP, database design/management, Python backend.',
-    },
-    image: '/projects/chatbot.webp',
-    longDescription: {
-      fr: "Chatbot de recommandation de médicaments basé sur le NLP: prétraitement, extraction d'entités/symptômes et proposition de médicaments selon règles métier.",
-      en: 'Medicine recommendation chatbot powered by NLP: preprocessing, entity/symptom extraction, and proposing medicines based on business rules.',
-    },
-    screenshots: ['/projects/chatbot2.jpg'],
-    github: 'https://github.com/legssyera10-hub/Chatbot-IA-pour-la-recommandation-de-m-dicaments.git',
+    github: 'https://github.com/legssyera10-hub/text-graph-representation',
   },
   {
     title: { fr: 'Analyse de la satisfaction des étudiants - Machine Learning & Web App', en: 'Student satisfaction analysis - Machine Learning & Web App' },
@@ -98,26 +123,11 @@ export const projects: Project[] = [
       fr: 'Enquête sur 550 étudiants, analyse exploratoire et modèles de classification (RF 87 %, SVM, XGBoost). Application web interactive pour explorer résultats et indicateurs.',
       en: 'Survey of 550 students, exploratory analysis and classification models (RF 87%, SVM, XGBoost). Interactive web app to explore results and indicators.',
     },
-    image: '/projects/analyse-1.jpg',
-    screenshots: ['/projects/analyse2.jpg'],
+    image: '/projects/analyse2.jpg',
+    metric: { value: '87 %', label: { fr: 'précision Random Forest', en: 'Random Forest accuracy' } },
     longDescription: {
       fr: 'Analyse de satisfaction: prétraitement, modélisation (Random Forest, SVM, XGBoost), visualisations interactives.',
       en: 'Satisfaction analysis: preprocessing, modeling (Random Forest, SVM, XGBoost), interactive visualizations.',
-    },
-  },
-  {
-    title: { fr: 'Optimisation de performances de sites WordPress et Magento 2', en: 'Performance optimization for WordPress and Magento 2 sites' },
-    category: 'web',
-    tech: ['WordPress', 'Magento 2', 'Optimisation DB', 'Cache'],
-    description: {
-      fr: 'Audit et optimisation (code, plugins, cache, images) avec tests de performance. Compétences : audit technique, optimisation web, mesures et documentation.',
-      en: 'Audited and optimized code, plugins, caching, and images with performance testing. Skills: technical audit, web optimization, measurement, and documentation.',
-    },
-    image: '/projects/optimisation-1.jpg',
-    screenshots: ['/projects/optimisation2.jpg'],
-    longDescription: {
-      fr: 'Optimisation WordPress/Magento : caches, compression, nettoyage de code et reporting avant/après.',
-      en: 'WordPress/Magento optimization: caching, compression, code cleanup, and before/after reporting.',
     },
   },
 ]

@@ -5,146 +5,109 @@
     "projects": "Projets",
     "skills": "Compétences",
     "experience": "Expérience",
-    "education": "Éducation",
+    "education": "Formation",
     "contact": "Contact",
     "openMenu": "Ouvrir le menu",
     "closeMenu": "Fermer le menu",
     "skip": "Aller au contenu",
     "label": "Navigation principale"
   },
+  "header": {
+    "cv": "CV"
+  },
   "language": {
     "toggleLabel": "Changer la langue"
   },
   "hero": {
-    "greeting": "Salut, je suis",
-    "title": "Développeur Full Stack passionné par l'innovation",
-    "cta": "Voir mes projets",
-    "download": "Télécharger CV",
-    "portraitAlt": "Portrait de Legssyer Mohammed Anas"
+    "statement": "Je conçois des pipelines de données et des modèles d'IA qui aident les équipes à décider, de l'ingestion jusqu'au tableau de bord.",
+    "cta": "Voir les projets",
+    "download": "Voir le CV",
+    "now": "En cours",
+    "since": "Depuis",
+    "portraitAlt": "Portrait de Mohammed Anas Legssyer"
   },
   "about": {
-    "title": "À propos de moi",
-    "subtitle": "Passionné par la technologie et l'innovation",
+    "title": "À propos",
     "paragraphs": [
-      "Je suis {{name}}, {{role}}. Je suis motivé et passionné par les défis technologiques, en particulier ceux à l'intersection de la donnée et de l'intelligence artificielle.",
-      "Je recherche constamment à mettre en pratique mes compétences à travers des projets concrets et innovants, en combinant analyse de données, apprentissage automatique et bonnes pratiques d'ingénierie.",
-      "Mon objectif est de contribuer activement à des projets qui repoussent les limites de la technologie tout en apportant une réelle valeur ajoutée."
+      "Je suis {{name}}, {{role}}, diplômé de l'Université Internationale de Rabat après deux années de classes préparatoires MP.",
+      "Je travaille sur toute la chaîne de la donnée : pipelines ETL, modèles prédictifs, NLP et IA générative, puis les API et interfaces qui les mettent entre les mains des équipes métier.",
+      "Mes stages m'ont mené de l'optimisation web à la santé (CHU Mohammed VI), puis au ferroviaire avec l'ONCF. En parallèle, je conçois et commercialise Cabinet Connect, une solution SaaS de gestion médicale."
     ],
-    "expertiseTitle": "Domaines d'expertise",
+    "expertiseTitle": "Domaines",
     "expertise": [
-      "Intelligence Artificielle et Machine Learning",
-      "Traitement du Langage Naturel (NLP)",
-      "Big Data et Data Analytics",
-      "Développement Web (Python, FastAPI, JavaScript)",
-      "Optimisation de performances Web (WordPress, Magento 2)",
-      "Chatbots et systèmes de recommandation IA"
+      "Intelligence artificielle et machine learning",
+      "Traitement du langage naturel (NLP) et LLM",
+      "Big Data et data engineering",
+      "Systèmes de recommandation et chatbots",
+      "Gouvernance et qualité des données",
+      "Déploiement de modèles : FastAPI, Docker, Azure"
     ]
   },
   "skills": {
-    "title": "Mes Compétences",
-    "subtitle": "Technologies et outils que je maîtrise",
-    "filters": {
-      "all": "Toutes",
-      "frontend": "Frontend",
-      "backend": "Backend",
-      "databases": "Bases de données",
-      "ai": "IA et Data Science",
-      "devops": "DevOps et Outils",
-      "tools": "Outils"
-    },
+    "title": "Compétences",
     "categoryLabels": {
-      "frontend": "Frontend",
-      "backend": "Backend",
+      "ml": "IA et machine learning",
+      "bigdata": "Big Data et data engineering",
+      "analytics": "Analyse et visualisation",
+      "languages": "Langages",
       "databases": "Bases de données",
-      "ai": "IA et Data Science",
-      "devops": "DevOps et Outils",
-      "tools": "Outils"
+      "mlops": "Cloud, API et MLOps"
     }
   },
   "projects": {
-    "title": "Mes Projets",
-    "subtitle": "Découvrez mes réalisations techniques",
-    "filters": {
-      "all": "Tous les projets",
-      "ai": "IA",
-      "web": "Développement Web",
-      "data": "Data Science"
-    },
+    "title": "Projets",
+    "open": "Voir le détail",
+    "noImage": "Architecture du pipeline",
     "buttons": {
       "code": "Code",
       "demo": "Démo"
     },
     "categoryLabels": {
       "ai": "IA",
-      "web": "Développement Web",
-      "data": "Data Science"
+      "web": "Web",
+      "data": "Data science"
     }
   },
   "experience": {
-    "title": "Expérience Professionnelle",
-    "subtitle": "Mon parcours professionnel",
-    "responsibilities": "Responsabilités",
+    "title": "Expérience",
+    "current": "En cours",
+    "responsibilities": "Missions",
     "technologies": "Technologies",
-    "achievements": "Réalisations"
+    "achievements": "Résultats"
   },
   "education": {
-    "title": "Éducation",
-    "subtitle": "Parcours académique et apprentissages clés"
+    "title": "Formation"
   },
   "contact": {
-    "title": "Contactez-moi",
-    "subtitle": "Discutons de votre prochain projet",
+    "title": "Travaillons ensemble",
+    "channels": "Coordonnées",
+    "download": "Voir le CV",
     "info": {
       "email": "Email",
       "phone": "Téléphone",
       "location": "Localisation",
-      "availability": "Disponibilité",
-      "social": "LinkedIn et réseaux"
-    },
-    "toast": {
-      "missingConfig": "Email non configuré. Ajoutez vos clés EmailJS dans .env.local",
-      "success": "Message envoyé avec succès !",
-      "error": "Échec de l'envoi. Réessayez plus tard."
-    },
-    "form": {
-      "name": "Nom",
-      "email": "Email",
-      "subject": "Sujet",
-      "message": "Message",
-      "namePlaceholder": "Votre nom complet",
-      "emailPlaceholder": "votre@email.com",
-      "subjectPlaceholder": "Sujet de votre message",
-      "messagePlaceholder": "Votre message...",
-      "required": "{{field}} requis",
-      "send": "Envoyer le message",
-      "sending": "Envoi..."
+      "availability": "Disponibilité"
     }
   },
-  "cta": {
-    "primary": "Intéressé par mon travail ? Discutons de votre prochain projet !",
-    "buttonContact": "Me contacter",
-    "download": "Télécharger CV",
-    "ready": "Disponible pour échanger autour de projets Data, IA et innovation."
-  },
   "footer": {
-    "rights": "Copyright {{year}} Legssyer Mohammed Anas. Tous droits réservés.",
+    "rights": "© {{year}} Mohammed Anas Legssyer",
     "social": "Liens"
   },
   "projectModal": {
-    "description": "Description",
-    "tech": "Technologies utilisées",
+    "description": "Détail",
+    "tech": "Stack",
     "close": "Fermer",
-    "prev": "Précédent",
-    "next": "Suivant"
+    "prev": "Capture précédente",
+    "next": "Capture suivante"
   },
   "theme": {
-    "toggleLabel": "Changer de theme",
-    "light": "Clair",
-    "dark": "Sombre"
+    "toggleLabel": "Thème sombre",
+    "light": "Thème clair",
+    "dark": "Thème sombre"
   },
   "notFound": {
-    "title": "Page introuvable",
-    "text": "Cette adresse ne correspond à aucune page du site.",
+    "title": "Cette page n'existe pas",
+    "text": "L'adresse ne correspond à aucune page du site. Revenez à l'accueil pour reprendre la lecture.",
     "back": "Retour à l'accueil"
   }
 }

@@ -1,86 +1,104 @@
 import { Localized } from '../utils/locale'
+import type { Cover } from '../components/ui/CoverBackground'
 
 export type Experience = {
   company: string
   role: Localized<string>
+  /** Format "MM/AAAA - MM/AAAA" ; une fin "Present" marque le poste en cours. */
   period: string
   location?: Localized<string>
+  /** Site du produit ou de l'entreprise, lie depuis le nom. */
+  url?: string
   summary?: Localized<string>
   tech?: string[]
   responsibilities?: Localized<string>[]
   achievements?: Localized<string>[]
-  logo?: string
+  /** Photo de fond de la carte. */
+  cover?: Cover
+  /** Bandeau de fond du panneau "En cours" du hero, pour le poste actuel. */
+  banner?: Cover
 }
 
 export const experiences: Experience[] = [
   {
-    company: 'Office National des Chemins de Fer (ONCF)',
+    company: 'Cabinet Connect',
     role: {
-      fr: "Stagiaire Data Engineering & Intelligence Artificielle (Projet de Fin d'Etudes)",
-      en: 'Data Engineering & Artificial Intelligence Intern (Final Year Project)',
+      fr: 'Concepteur & Développeur SaaS médical',
+      en: 'Medical SaaS Designer & Developer',
     },
-    period: 'fév 2026 - Present',
-    location: { fr: 'Rabat, Maroc', en: 'Rabat, Morocco' },
-    logo: '/logos/ONCF.png',
+    period: '2026 - Present',
+    url: 'https://www.cabinet-connect.net',
+    cover: { wide: '/experience/cabinet-connect-v3.webp', mobile: '/experience/cabinet-connect-v3-mobile.webp' },
+    banner: {
+      wide: '/experience/cabinet-connect-banner.svg',
+      mobile: '/experience/cabinet-connect-banner-mobile.svg',
+      scrim: 'none',
+    },
     summary: {
-      fr: "Conception et développement d'une plateforme décisionnelle intégrée Data/IA pour optimiser les acheminements et la gestion du matériel roulant.",
-      en: 'Design and development of an integrated Data/AI decision-making platform to optimize routing and rolling stock management.',
+      fr: 'Solution de gestion médicale déployée auprès de deux médecins et commercialisée par abonnement mensuel.',
+      en: 'Medical practice management solution deployed with two doctors and sold as a monthly subscription.',
     },
     responsibilities: [
-      { fr: 'Conception d une architecture data scalable (Data Lake / Data Warehouse)', en: 'Designed a scalable data architecture (Data Lake / Data Warehouse)' },
-      { fr: "Développement de pipelines ETL/ELT pour l'intégration des données opérationnelles", en: 'Developed ETL/ELT pipelines to integrate operational data' },
-      { fr: "Implémentation de modèles d'Intelligence Artificielle pour l'optimisation logistique", en: 'Implemented AI models for logistics optimization' },
-      { fr: 'Création de tableaux de bord décisionnels avancés', en: 'Created advanced decision-making dashboards' },
-      { fr: 'Mise en place de bonnes pratiques de Data Governance (qualité, traçabilité, sécurité des données)', en: 'Established Data Governance best practices for quality, traceability, and data security' },
+      { fr: "Conception et développement d'une solution de gestion médicale", en: 'Designed and built a medical practice management solution' },
+      { fr: 'Évolution fonctionnelle continue', en: 'Continuous feature development' },
     ],
-    tech: ['Data Engineering', 'Artificial Intelligence', 'ETL/ELT', 'Data Lake', 'Data Warehouse', 'Data Governance', 'Data Visualization'],
     achievements: [
-      { fr: "Développement d'une plateforme décisionnelle intégrée Data/IA pour l'optimisation logistique ferroviaire", en: 'Built an integrated Data/AI decision platform for rail logistics optimization' },
-      { fr: "Renforcement de la gouvernance et de l'exploitation des données métier", en: 'Strengthened governance and operational use of business data' },
+      { fr: 'Solution déployée auprès de deux médecins', en: 'Deployed with two doctors' },
+      { fr: 'Commercialisée par abonnement mensuel', en: 'Sold as a monthly subscription' },
+    ],
+  },
+  {
+    company: 'Office National des Chemins de Fer (ONCF)',
+    role: {
+      fr: "Stagiaire PFE Data & IA",
+      en: 'Data & AI Final-Year Intern',
+    },
+    period: '02/2026 - 08/2026',
+    location: { fr: 'Rabat, Maroc', en: 'Rabat, Morocco' },
+    cover: { wide: '/experience/oncf-pfe-v2.webp', mobile: '/experience/oncf-pfe-v2-mobile.webp' },
+    summary: {
+      fr: "Conception et industrialisation de solutions Data & IA pour l'automatisation des workflows métier et la restitution d'indicateurs de performance opérationnelle, au sein de la Direction Performance et Transformation.",
+      en: 'Designed and industrialized Data & AI solutions to automate business workflows and report operational performance indicators, within the Performance and Transformation Division.',
+    },
+    responsibilities: [
+      { fr: "Analyse et modélisation des processus liés aux demandes d'acheminement et aux essais techniques du matériel roulant", en: 'Analyzed and modeled the processes behind routing requests and rolling stock technical tests' },
+      { fr: "Modélisation des données et développement d'une plateforme centralisée de gestion et de suivi des demandes (API REST FastAPI, PostgreSQL)", en: 'Designed the data model and built a centralized platform to manage and track requests (FastAPI REST API, PostgreSQL)' },
+    ],
+    tech: ['Python', 'FastAPI', 'PostgreSQL', 'React', 'TypeScript', 'Docker'],
+    achievements: [
+      { fr: '2 processus métier cartographiés et digitalisés', en: '2 business processes mapped and digitized' },
+      { fr: 'Plateforme destinée au Département Coordination Clients & Production Clients', en: 'Platform built for the Client Coordination & Client Production Department' },
     ],
   },
   {
     company: 'CHU Mohammed VI Oujda',
-    role: { fr: 'Stagiaire', en: 'Intern' },
-    period: 'Jul 2025 - Sep 2025',
+    role: { fr: 'Stagiaire Data & IA', en: 'Data & AI Intern' },
+    period: '07/2025 - 09/2025',
     location: { fr: 'Oujda, Maroc', en: 'Oujda, Morocco' },
-    logo: '/logos/chu.png',
+    cover: { wide: '/experience/chu-data-ia-v3.webp', mobile: '/experience/chu-data-ia-v3-mobile.webp' },
     summary: {
-      fr: "Développement d'une solution intelligente de gestion des patients et rendez-vous",
-      en: 'Built an intelligent solution for patient and appointment management',
+      fr: 'Application web de gestion des patients intégrant un modèle prédictif et de l\'IA générative au parcours de soin.',
+      en: 'Patient management web app bringing a predictive model and generative AI into the care pathway.',
     },
     responsibilities: [
-      { fr: "Développement d'une solution intelligente de gestion des patients et rendez-vous", en: 'Built an intelligent solution for patient and appointment management' },
-      { fr: "Intégration d'IA pour résumer les dossiers médicaux", en: 'Integrated AI to summarize medical records' },
-      { fr: "Assistance à l'analyse clinique", en: 'Assisted with clinical analysis' },
-      { fr: "Optimisation de la planification des rendez-vous", en: 'Optimized appointment scheduling' },
+      { fr: "Modèle prédictif XGBoost d'optimisation des rendez-vous, intégré en temps réel au parcours de soin", en: 'XGBoost predictive model to optimize appointments, integrated in real time into the care pathway' },
+      { fr: 'IA générative (API Gemini) : aide au diagnostic et résumés automatiques de dossiers patients', en: 'Generative AI (Gemini API): diagnostic support and automatic patient record summaries' },
+      { fr: 'Application web 3 profils (médecin, secrétariat, administration) sur base MongoDB', en: 'Web app with 3 roles (doctor, front desk, administration) on MongoDB' },
     ],
-    tech: ['Python', 'IA', 'Machine Learning', 'FastAPI', 'MongoDB'],
-    achievements: [
-      { fr: "Amélioration de l'efficacité de gestion des patients", en: 'Improved patient management efficiency' },
-      { fr: "Réduction du temps d'analyse des dossiers médicaux", en: 'Reduced time needed to review medical records' },
-    ],
+    tech: ['XGBoost', 'API Gemini', 'MongoDB', 'Docker', 'React', 'TypeScript'],
   },
   {
     company: 'YoSoBox',
-    role: { fr: 'Stagiaire en optimisation web', en: 'Web performance intern' },
-    period: 'Jul 2024 - Aug 2024',
+    role: { fr: 'Stagiaire Optimisation Web', en: 'Web Optimization Intern' },
+    period: '07/2024 - 08/2024',
     location: { fr: 'Oujda, Maroc', en: 'Oujda, Morocco' },
-    logo: '/logos/yosobox.png',
-    summary: {
-      fr: 'Optimisation des performances de sites WordPress et Magento 2',
-      en: 'Optimized performance for WordPress and Magento 2 websites',
-    },
+    cover: { wide: '/experience/yosobox-web.webp', mobile: '/experience/yosobox-web-mobile.webp' },
     responsibilities: [
-      { fr: 'Audit des performances de sites WordPress et Magento 2', en: 'Audited performance for WordPress and Magento 2 sites' },
-      { fr: 'Optimisation du code, des plugins et extensions', en: 'Optimized code, plugins, and extensions' },
-      { fr: 'Mise en place de cache avancé et optimisation des images', en: 'Implemented advanced caching and image optimization' },
-      { fr: 'Tests de performance et reporting', en: 'Ran performance tests and reporting' },
+      { fr: 'Audit et optimisation de sites WordPress et Magento 2 (plugins, cache, bases de données)', en: 'Audited and optimized WordPress and Magento 2 sites (plugins, caching, databases)' },
     ],
-    tech: ['WordPress', 'Magento 2', 'MySQL', 'Optimisation'],
+    tech: ['WordPress', 'Magento 2', 'MySQL'],
     achievements: [
-      { fr: "Réductions significatives des temps de chargement (jusqu'à ~40%)", en: 'Significant load time reductions (up to ~40%)' },
-      { fr: 'Documentation professionnelle des optimisations', en: 'Documented optimizations professionally' },
+      { fr: 'Réduction significative des temps de chargement', en: 'Significantly reduced load times' },
     ],
   },
 ]

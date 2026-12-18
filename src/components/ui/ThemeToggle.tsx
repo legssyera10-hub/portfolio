@@ -26,12 +26,10 @@ export default function ThemeToggle() {
       onClick={toggle}
       aria-label={t('theme.toggleLabel')}
       aria-pressed={dark}
+      title={dark ? t('theme.dark') : t('theme.light')}
       className="control"
     >
-      {dark ? <Moon size={15} aria-hidden="true" /> : <Sun size={15} aria-hidden="true" />}
-      <span className="label-mono hidden text-current sm:inline">
-        {dark ? t('theme.dark') : t('theme.light')}
-      </span>
+      {dark ? <Moon size={16} aria-hidden="true" /> : <Sun size={16} aria-hidden="true" />}
     </button>
   )
 }

@@ -4,6 +4,8 @@ type LocalizedField = Localized<string> | string
 
 export const profile = {
   name: 'LEGSSYER Mohammed Anas',
+  firstName: 'Mohammed Anas',
+  lastName: 'Legssyer',
   role: {
     fr: 'Ingénieur en Big Data & Intelligence Artificielle',
     en: 'Big Data & Artificial Intelligence Engineer',
@@ -17,10 +19,10 @@ export const profile = {
   // Zoom de la photo (1 = normal, 1.2 = 20% plus zoome)
   photoScale: 1.25,
   // Photo dediee a la section About
-  aboutPhoto: '/about-portrait.jpg',
+  aboutPhoto: '/about-portrait-v2.webp',
   aboutPhotoScale: 1.25,
   // Contact info (a personnaliser)
-  email: 'mohammed-anas.legssyer@uir.ac.ma',
+  email: 'legssyera10@gmail.com',
   phone: '0682850803',
   location: {
     fr: 'Rabat, Maroc',

@@ -1,10 +1,10 @@
 export type SkillCategory =
-  | 'frontend'
-  | 'backend'
+  | 'ml'
+  | 'bigdata'
+  | 'analytics'
+  | 'languages'
   | 'databases'
-  | 'ai'
-  | 'devops'
-  | 'tools'
+  | 'mlops'
 
 export type Skill = {
   name: string
@@ -12,32 +12,43 @@ export type Skill = {
 }
 
 export const skills: Skill[] = [
-  // Frontend
-  { name: 'React', category: 'frontend' },
-  { name: 'HTML/CSS', category: 'frontend' },
-  { name: 'JavaScript', category: 'frontend' },
-  // Backend
-  { name: 'Python', category: 'backend' },
-  { name: 'Java', category: 'backend' },
-  { name: 'C#', category: 'backend' },
-  { name: 'PHP', category: 'backend' },
-  { name: 'FastAPI', category: 'backend' },
-  // DB
+  // IA & machine learning
+  { name: 'scikit-learn', category: 'ml' },
+  { name: 'PyTorch', category: 'ml' },
+  { name: 'XGBoost', category: 'ml' },
+  { name: 'Deep Learning', category: 'ml' },
+  { name: 'NLP', category: 'ml' },
+  { name: 'LLM', category: 'ml' },
+  { name: 'Graph Neural Networks', category: 'ml' },
+  { name: 'Recommender Systems', category: 'ml' },
+  // Big Data & data engineering
+  { name: 'Apache Spark (PySpark)', category: 'bigdata' },
+  { name: 'Hadoop / HDFS', category: 'bigdata' },
+  { name: 'Apache Kafka', category: 'bigdata' },
+  { name: 'Apache Airflow', category: 'bigdata' },
+  { name: 'ETL / ELT', category: 'bigdata' },
+  { name: 'Data Lake', category: 'bigdata' },
+  { name: 'Data Warehouse', category: 'bigdata' },
+  { name: 'Data Governance', category: 'bigdata' },
+  // Analyse & visualisation
+  { name: 'Pandas', category: 'analytics' },
+  { name: 'NumPy', category: 'analytics' },
+  { name: 'Matplotlib / Seaborn', category: 'analytics' },
+  { name: 'Power BI', category: 'analytics' },
+  { name: 'Streamlit', category: 'analytics' },
+  // Langages
+  { name: 'Python', category: 'languages' },
+  { name: 'SQL', category: 'languages' },
+  { name: 'Java', category: 'languages' },
+  // Bases de donnees
   { name: 'PostgreSQL', category: 'databases' },
   { name: 'MongoDB', category: 'databases' },
   { name: 'MySQL', category: 'databases' },
   { name: 'Oracle', category: 'databases' },
-  // IA & Data
-  { name: 'Machine Learning', category: 'ai' },
-  { name: 'Deep Learning', category: 'ai' },
-  { name: 'NLP', category: 'ai' },
-  { name: 'LLM', category: 'ai' },
-  { name: 'Pandas', category: 'ai' },
-  { name: 'NumPy', category: 'ai' },
-  // DevOps & Tools
-  { name: 'Git', category: 'devops' },
-  { name: 'GitHub', category: 'devops' },
-  { name: 'Docker', category: 'devops' },
-  // Misc tools
-  { name: 'VS Code', category: 'tools' },
+  // Cloud, API & MLOps
+  { name: 'Microsoft Azure', category: 'mlops' },
+  { name: 'FastAPI', category: 'mlops' },
+  { name: 'Docker', category: 'mlops' },
+  { name: 'Git / GitHub', category: 'mlops' },
+  { name: 'OpenTelemetry', category: 'mlops' },
 ]
